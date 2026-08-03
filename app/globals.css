@@ -1,0 +1,452 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Change a value here and it updates across the entire site.
+   ========================================================================== */
+@theme {
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-display), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* Core palette — paper, ink and a single signal colour */
+  --color-paper: #f7f7f2;
+  --color-paper-2: #efeee6;
+  --color-paper-3: #e4e3d8;
+
+  --color-ink: #0b1310;
+  --color-ink-2: #14201a;
+  --color-ink-3: #1e2d25;
+
+  --color-forest: #14402a;
+  --color-forest-2: #1c5637;
+
+  --color-lime: #c9f24c;
+  --color-lime-2: #b2dd33;
+  --color-lime-3: #8fb824;
+
+  --color-muted: #5b6660;
+  --color-muted-2: #7c877f;
+  --color-line: #dededa;
+  --color-line-2: #c9c9c2;
+
+  /* Radii */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+
+  /* Elevation — soft and low-contrast, never heavy */
+  --shadow-soft: 0 1px 2px rgb(11 19 16 / 0.04), 0 4px 16px rgb(11 19 16 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(11 19 16 / 0.05),
+    0 12px 32px -8px rgb(11 19 16 / 0.12);
+  --shadow-pop: 0 4px 8px rgb(11 19 16 / 0.06),
+    0 24px 56px -12px rgb(11 19 16 / 0.18);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headlines are tight, dark and confident. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  /* A single, consistent, high-visibility focus ring. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-lime);
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   COMPONENT CLASSES
+   ========================================================================== */
+@layer components {
+  /* ---- Layout ---- */
+  .container-page {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .container-prose {
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    padding: 0.9375rem 1.5rem;
+    white-space: nowrap;
+    transition:
+      transform 0.18s var(--ease-out-soft),
+      background-color 0.18s var(--ease-out-soft),
+      color 0.18s var(--ease-out-soft),
+      border-color 0.18s var(--ease-out-soft),
+      box-shadow 0.18s var(--ease-out-soft);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-forest);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .btn-accent {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  .btn-accent:hover {
+    background-color: var(--color-lime-2);
+    box-shadow: 0 8px 24px -6px rgb(178 221 51 / 0.55);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line-2);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+    background-color: rgb(11 19 16 / 0.04);
+  }
+
+  .btn-ghost-dark {
+    background-color: transparent;
+    color: var(--color-paper);
+    border: 1px solid rgb(247 247 242 / 0.28);
+  }
+
+  .btn-ghost-dark:hover {
+    border-color: rgb(247 247 242 / 0.7);
+    background-color: rgb(247 247 242 / 0.08);
+  }
+
+  .btn-lg {
+    padding: 1.125rem 1.875rem;
+    font-size: 1rem;
+  }
+
+  .btn-sm {
+    padding: 0.6875rem 1.125rem;
+    font-size: 0.875rem;
+  }
+
+  /* ---- Eyebrow label ---- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .on-dark .eyebrow {
+    color: var(--color-lime);
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    background-color: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    transition:
+      transform 0.28s var(--ease-out-soft),
+      box-shadow 0.28s var(--ease-out-soft),
+      border-color 0.28s var(--ease-out-soft);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-line-2);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* ---- Shredded-paper motif ---------------------------------------------
+     Fine vertical strips, like paper leaving a cross-cut shredder. Used as a
+     subtle background texture in dark sections. */
+  .shred-strips {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(247 247 242 / 0.055) 0px,
+      rgb(247 247 242 / 0.055) 2px,
+      transparent 2px,
+      transparent 13px
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 18%,
+      #000 62%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 18%,
+      #000 62%,
+      transparent
+    );
+  }
+
+  .shred-strips-light {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(11 19 16 / 0.045) 0px,
+      rgb(11 19 16 / 0.045) 2px,
+      transparent 2px,
+      transparent 13px
+    );
+  }
+
+  /* A torn/shredded edge used to separate sections. */
+  .shred-edge {
+    height: 14px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      currentColor 0px,
+      currentColor 5px,
+      transparent 5px,
+      transparent 11px
+    );
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+    mask-image: linear-gradient(to bottom, #000, transparent);
+  }
+
+  /* ---- Form controls ---- */
+  .field {
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid var(--color-line-2);
+    border-radius: var(--radius-sm);
+    padding: 0.8125rem 0.9375rem;
+    color: var(--color-ink);
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-muted-2);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgb(201 242 76 / 0.45);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-bottom: 0.4375rem;
+    color: var(--color-ink);
+  }
+
+  /* ---- Long-form text (legal pages) ---- */
+  .prose-legal {
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose-legal h2 {
+    color: var(--color-ink);
+    font-size: 1.375rem;
+    margin-top: 3rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .prose-legal h3 {
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose-legal p + p,
+  .prose-legal ul,
+  .prose-legal ol {
+    margin-top: 1rem;
+  }
+
+  .prose-legal ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .prose-legal ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-top: 0.625rem;
+  }
+
+  .prose-legal ul li::before {
+    content: "";
+    position: absolute;
+    left: 0.125rem;
+    top: 0.6875rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background-color: var(--color-lime-3);
+  }
+
+  .prose-legal a {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-legal strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  /* ---- Underline link ---- */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s var(--ease-out-soft);
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1.5px;
+  }
+}
+
+/* ==========================================================================
+   SCROLL REVEAL
+   Elements start slightly low and faded, then settle when scrolled into view.
+   ========================================================================== */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The site must be fully usable — and visible — without JavaScript. */
+  .no-js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect the operating-system "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
