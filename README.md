@@ -121,17 +121,22 @@ npm run lint
 
 ### GitHub Pages (already wired up)
 
-`.github/workflows/deploy.yml` builds and publishes the site on every push.
-One switch has to be flicked by hand first — the token GitHub Actions gives the
-job can deploy to Pages but is not permitted to create the Pages site:
+`.github/workflows/deploy.yml` builds the site and pushes it to the `gh-pages`
+branch on every push to `main`. That branch already exists and already holds a
+build, so the site may be live already at
+`https://<your-username>.github.io/shredding/`.
 
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions**
-2. **Actions → Deploy to GitHub Pages → Run workflow** (or just push again).
-3. A minute or two later the site is live at
-   `https://<your-username>.github.io/shredding/`.
+If it is not, set the publishing source once:
 
-Until step 1 is done the run stops at "Work out where the site will live" with
-*Get Pages site failed … Not Found*. That is the only thing it means.
+**Settings → Pages → Build and deployment → Deploy from a branch →
+Branch: `gh-pages`, Folder: `/ (root)`**
+
+Nothing to click after that — every push redeploys.
+
+*Why a branch rather than the newer Actions-artifact deployment: creating a
+Pages site requires a permission the automatic Actions token does not have, so
+that route cannot start itself. Pushing a branch needs only `contents: write`,
+which it does have.*
 
 The workflow picks the URL up from `actions/configure-pages`, so the base path
 and every canonical URL stay correct even if you rename the repo. Nothing in

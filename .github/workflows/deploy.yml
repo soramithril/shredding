@@ -1,17 +1,18 @@
 name: Deploy to GitHub Pages
 
-# ┌──────────────────────────────────────────────────────────────────────────┐
-# │  ONE-TIME SETUP, and this workflow cannot do it for you:                  │
-# │                                                                          │
-# │    Settings → Pages → Build and deployment → Source: GitHub Actions       │
-# │                                                                          │
-# │  Until that is set, the run below stops at "Work out where the site will  │
-# │  live" with "Get Pages site failed ... Not Found". The token Actions      │
-# │  hands this job can deploy to an existing Pages site but is not allowed   │
-# │  to create one (`enablement: true` returns "Resource not accessible by    │
-# │  integration"), so the first switch has to be flicked by a human.         │
-# │  Re-run the workflow afterwards and it publishes.                         │
-# └──────────────────────────────────────────────────────────────────────────┘
+# Builds the site and publishes it to the `gh-pages` branch.
+#
+# Why a branch instead of the official Pages deployment action: creating a
+# Pages *site* needs a permission the automatic Actions token does not have
+# (`enablement: true` returns "Resource not accessible by integration"), so the
+# artifact route cannot get itself off the ground. Pushing a branch needs only
+# `contents: write`, which the token does have — so this workflow does the
+# whole job unattended, every push, with no special setup.
+#
+# If the site is not live yet, set the publishing source once:
+#   Settings → Pages → Build and deployment → Deploy from a branch
+#                    → Branch: gh-pages   Folder: / (root)
+# Nothing to click after that.
 
 on:
   push:
@@ -21,29 +22,18 @@ on:
       - claude/shredy-ready-website-vwqwi7
   workflow_dispatch:
 
-# Read the repo, mint a Pages deployment, and prove the job's identity to Pages.
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
-# Never let two deploys race. Queue instead of cancelling, so a run that is
-# already publishing is allowed to finish.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
-      - name: Work out where the site will live
-        id: pages
-        # Reads the published URL back so basePath and every canonical URL
-        # stay correct even if the repo is renamed or a domain is added.
-        uses: actions/configure-pages@v5
 
       - uses: actions/setup-node@v4
         with:
@@ -52,26 +42,37 @@ jobs:
 
       - run: npm ci
 
-      - name: Build static site
-        env:
-          # A project page is served from https://<user>.github.io/<repo>/, so
-          # every asset and link needs that prefix. configure-pages hands us
-          # both values, so this keeps working if the repo is renamed or a
-          # custom domain is added later.
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}
-        run: npm run build
+      - name: Work out the public URL
+        run: |
+          # A project page is served from https://<owner>.github.io/<repo>/, so
+          # links, assets and canonical URLs all need that prefix. Override it
+          # with a repository variable if needed
+          # (Settings → Secrets and variables → Actions → Variables):
+          #   SITE_BASE_PATH = "/"           once a custom domain is in place
+          #   SITE_BASE_PATH = "/other-name" if the repository is renamed
+          BASE_PATH="${{ vars.SITE_BASE_PATH }}"
+          if [ -z "$BASE_PATH" ]; then BASE_PATH="/${{ github.event.repository.name }}"; fi
+          if [ "$BASE_PATH" = "/" ]; then BASE_PATH=""; fi
+          {
+            echo "NEXT_PUBLIC_BASE_PATH=$BASE_PATH"
+            echo "NEXT_PUBLIC_SITE_URL=https://${{ github.repository_owner }}.github.io$BASE_PATH"
+          } >> "$GITHUB_ENV"
+          echo "Building for https://${{ github.repository_owner }}.github.io$BASE_PATH"
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./out
+      - run: npm run build
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to the gh-pages branch
+        run: |
+          cd out
+          # Stops the Jekyll pass from discarding the _next directory.
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          # Force-push: this branch holds build output only. It has no history
+          # worth preserving and should always match the newest build exactly.
+          git push -f \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" \
+            gh-pages
