@@ -6,6 +6,10 @@ import { site } from "@/config/site";
  * message. Generated from `config/site.ts`, so it rebrands with the business.
  */
 
+// Rendered once at build time — static export has no server to render it
+// on demand.
+export const dynamic = "force-static";
+
 export const alt = `${site.name} — ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

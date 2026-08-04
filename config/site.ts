@@ -25,8 +25,14 @@ export const site = {
     "Local document shredding with free pickup. We collect your paperwork, shred it securely, and email you a Certificate of Destruction the same day. Free quotes, fixed prices, no contracts.",
 
   // ── Where the site lives ──────────────────────────────────────────────────
+  /**
+   * The GitHub Pages deploy workflow overrides `url` with the real published
+   * address so canonicals, the sitemap and the share image always point at
+   * wherever the site actually is. Set your own domain here once you have one
+   * and it takes precedence locally.
+   */
   domain: "shredyready.com", // TODO
-  url: "https://shredyready.com", // TODO — no trailing slash
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://shredyready.com", // TODO
 
   // ── Contact ───────────────────────────────────────────────────────────────
   /**

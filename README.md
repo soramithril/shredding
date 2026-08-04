@@ -119,13 +119,39 @@ npm run lint
 
 ## Deploying
 
-Static, so anything works. Simplest: push to GitHub → vercel.com → **Add New →
-Project** → pick the repo → deploy → add your domain. About a minute.
+### GitHub Pages (already wired up)
 
-Then submit `https://yourdomain.com/sitemap.xml` in Google Search Console, and
-set up your Google Business Profile — for a local service business it usually
-drives more calls than the website does. The site already publishes matching
-LocalBusiness structured data.
+`.github/workflows/deploy.yml` builds the site and publishes it on every push.
+One manual step is needed first, because the GitHub API cannot turn Pages on
+for you:
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. Push (or **Actions → Deploy to GitHub Pages → Run workflow**).
+3. The site appears at `https://<your-username>.github.io/shredding/`.
+
+The workflow picks the URL up from `actions/configure-pages`, so the base path
+and every canonical URL stay correct even if you rename the repo. Nothing in
+the codebase hardcodes a path.
+
+The workflow currently deploys from `main` **and** from the working branch, so
+it publishes immediately. Once the work is merged, delete the branch line from
+the `on: push: branches:` list in the workflow.
+
+**Adding your own domain later**: Settings → Pages → Custom domain. The base
+path becomes empty automatically, so nothing needs changing in the code — but
+do set `url` in `config/site.ts` to your domain so canonical URLs and the
+sitemap point at it.
+
+### Anywhere else
+
+The build produces a plain `out/` folder, so Netlify, Cloudflare Pages or any
+static host works too — build command `npm run build`, publish directory `out`.
+Those hosts serve from the root, so leave `NEXT_PUBLIC_BASE_PATH` unset.
+
+After it is live, submit `https://yourdomain.com/sitemap.xml` in Google Search
+Console and set up your Google Business Profile — for a local service business
+it usually drives more calls than the website does. The site already publishes
+matching LocalBusiness structured data.
 
 ---
 
