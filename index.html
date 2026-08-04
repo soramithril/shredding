@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shredy Ready — Secure document shredding in Barrie, Orillia &amp; Innisfil</title>
+<meta name="description" content="Local document shredding with free pickup across Barrie, Orillia and Innisfil. We collect your paperwork, shred it securely, and email your Certificate of Destruction the same day. Fixed prices, no contracts.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="assets/fonts/inter-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d6fe0'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23ffffff' text-anchor='middle'>S</text></svg>">
+</head>
+<body>
+
+<!-- ───────────────────────── nav ───────────────────────── -->
+<header class="nav" id="nav">
+  <div class="shell nav__inner">
+    <a class="brand" href="#top" aria-label="Shredy Ready home">
+      <span class="brand__mark" aria-hidden="true">S</span>
+      <span class="brand__word">Shredy&nbsp;Ready</span>
+    </a>
+
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#areas">Areas</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="navphone" href="tel:+17055550123">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>(705) 555-0123</span>
+      </a>
+      <a class="btn btn--primary btn--sm" href="#quote">Get a price</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────── hero ───────────────────────── -->
+  <section class="hero">
+    <div class="hero__aura" aria-hidden="true"></div>
+    <div class="shell hero__inner">
+
+      <div class="hero__copy">
+        <p class="eyebrow reveal"><span class="dot"></span> Barrie · Orillia · Innisfil</p>
+
+        <h1 class="display reveal" style="--d:60ms">
+          Document shredding,<br>collected from your <em>door.</em>
+        </h1>
+
+        <p class="lede reveal" style="--d:120ms">
+          You don't have to load the car, queue at a drop-off, or feed a desktop
+          shredder one page at a time. We come to you, do the carrying, and shred it —
+          at your curb, while you watch, if you want.
+        </p>
+
+        <div class="hero__cta reveal" style="--d:180ms">
+          <a class="btn btn--primary btn--lg" href="tel:+17055550123">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Call (705) 555-0123
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#quote">Get a price in 30 seconds</a>
+        </div>
+
+        <ul class="hero__trust reveal" style="--d:240ms">
+          <li>Licensed &amp; insured to&nbsp;$2M</li>
+          <li>Locally owned since&nbsp;2026</li>
+          <li>Certificate on every&nbsp;job</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal" style="--d:140ms">
+        <div class="stage" id="stage">
+
+          <div class="shredder" id="shredder" role="img"
+               aria-label="A confidential document feeding into a shredder, coming out as strips">
+            <!-- the sheet is clipped by this box, so it looks swallowed by the slot -->
+            <div class="feed" aria-hidden="true">
+              <div class="sheet">
+                <span class="sheet__stamp">Confidential</span>
+                <span class="sheet__line" style="--w:88%"></span>
+                <span class="sheet__line" style="--w:96%"></span>
+                <span class="sheet__line" style="--w:72%"></span>
+                <span class="sheet__line" style="--w:92%"></span>
+                <span class="sheet__line" style="--w:64%"></span>
+                <span class="sheet__line" style="--w:90%"></span>
+                <span class="sheet__line" style="--w:78%"></span>
+              </div>
+            </div>
+
+            <div class="machine" aria-hidden="true">
+              <div class="machine__slot"></div>
+              <div class="machine__face">
+                <span class="machine__brand">Shredy Ready</span>
+                <span class="machine__led"></span>
+              </div>
+            </div>
+
+            <div class="shreds" aria-hidden="true">
+              <i style="--h:64%"></i><i style="--h:74%"></i><i style="--h:79%"></i><i style="--h:85%"></i><i style="--h:64%"></i><i style="--h:98%"></i><i style="--h:86%"></i><i style="--h:58%"></i>
+              <i style="--h:60%"></i><i style="--h:90%"></i><i style="--h:56%"></i><i style="--h:80%"></i><i style="--h:56%"></i><i style="--h:80%"></i><i style="--h:82%"></i><i style="--h:94%"></i>
+              <i style="--h:58%"></i><i style="--h:62%"></i><i style="--h:62%"></i><i style="--h:88%"></i><i style="--h:67%"></i><i style="--h:61%"></i><i style="--h:56%"></i><i style="--h:69%"></i>
+              <i style="--h:57%"></i><i style="--h:87%"></i><i style="--h:55%"></i><i style="--h:79%"></i><i style="--h:95%"></i><i style="--h:66%"></i><i style="--h:86%"></i><i style="--h:73%"></i>
+              <i style="--h:58%"></i><i style="--h:96%"></i><i style="--h:89%"></i><i style="--h:80%"></i><i style="--h:62%"></i><i style="--h:99%"></i><i style="--h:70%"></i><i style="--h:59%"></i>
+            </div>
+          </div>
+
+          <div class="chit chit--a" aria-hidden="true">
+            <span class="chit__icon">✓</span>
+            <div><strong>Locked at your door</strong><small>Sealed container · no depot stop</small></div>
+          </div>
+          <div class="chit chit--b" aria-hidden="true">
+            <span class="chit__icon chit__icon--alt">↻</span>
+            <div><strong>Baled for recycling</strong><small>100% pulped into new paper</small></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────────────────────── promise strip ───────────────────────── -->
+  <section class="strip" aria-label="What every job includes">
+    <div class="strip__track">
+      <div class="strip__row">
+        <span>SAME-DAY&nbsp;CERTIFICATE</span><span>ON-SITE&nbsp;SHREDDING</span><span>NEXT-DAY&nbsp;PICKUP</span><span>NO&nbsp;CONTRACTS</span><span>100%&nbsp;RECYCLED</span><span>FIXED&nbsp;PRICES</span>
+        <span>SAME-DAY&nbsp;CERTIFICATE</span><span>ON-SITE&nbsp;SHREDDING</span><span>NEXT-DAY&nbsp;PICKUP</span><span>NO&nbsp;CONTRACTS</span><span>100%&nbsp;RECYCLED</span><span>FIXED&nbsp;PRICES</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── estimator ───────────────────────── -->
+  <section class="section" id="quote">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> Instant estimate</p>
+        <h2 class="h2">A price in about<br>thirty <em>seconds.</em></h2>
+        <p class="section__sub">No name, no email, no phone number first. Move the slider,
+          see the number, then decide whether you want to talk to us.</p>
+      </div>
+
+      <div class="est reveal">
+        <div class="est__controls">
+          <div class="est__field">
+            <span class="est__label" id="est-kind-label">This is for</span>
+            <div class="seg" role="radiogroup" aria-labelledby="est-kind-label">
+              <button class="seg__btn is-on" data-kind="residential" role="radio" aria-checked="true">My home</button>
+              <button class="seg__btn" data-kind="business" role="radio" aria-checked="false">A business</button>
+            </div>
+          </div>
+
+          <div class="est__field">
+            <label class="est__label" for="boxes">
+              Roughly how much?
+              <output id="boxes-out" for="boxes">5 boxes</output>
+            </label>
+            <input type="range" id="boxes" min="1" max="40" value="5" step="1">
+            <div class="est__scale" aria-hidden="true"><span>1 bag</span><span>20 boxes</span><span>40+</span></div>
+            <p class="est__hint">A standard file box holds about 3,500 sheets — a full kitchen
+              bin liner is roughly two-thirds of one.</p>
+          </div>
+        </div>
+
+        <div class="est__result">
+          <p class="est__resultLabel">Estimated total</p>
+          <p class="est__price" id="est-price">$89 – $102</p>
+          <p class="est__note" id="est-note">Covers the visit plus up to 5 boxes.</p>
+          <a class="btn btn--primary btn--full" href="tel:+17055550123">Call to confirm this price</a>
+          <p class="est__fine">Estimate only. We fix the price in writing before we set off —
+            it never grows on the drive back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── services ───────────────────────── -->
+  <section class="section" id="services">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> Services</p>
+        <h2 class="h2">One bag, or a whole<br>records <em>room.</em></h2>
+      </div>
+
+      <div class="svcs">
+        <article class="svc reveal">
+          <div class="svc__top">
+            <h3>Home shredding pickup</h3>
+            <span class="svc__price">from $89</span>
+          </div>
+          <p>Old statements, tax records and mail collected from your door and destroyed.</p>
+          <ul>
+            <li>No minimum — one bag or twenty boxes</li>
+            <li>Staples, clips and folders all fine</li>
+            <li>We do the carrying, including stairs</li>
+          </ul>
+          <span class="svc__for">Homes · home offices · estate clear-outs</span>
+        </article>
+
+        <article class="svc reveal" style="--d:70ms">
+          <div class="svc__top">
+            <h3>Office &amp; business shredding</h3>
+            <span class="svc__price">from $129</span>
+          </div>
+          <p>Clear a records room in one visit, with the paperwork to prove it was done properly.</p>
+          <ul>
+            <li>One-off purges or a standing schedule</li>
+            <li>Out-of-hours and weekend visits</li>
+            <li>Compliance documentation every visit</li>
+          </ul>
+          <span class="svc__for">Clinics · law firms · accountants · property managers</span>
+        </article>
+
+        <article class="svc reveal" style="--d:140ms">
+          <div class="svc__top">
+            <h3>Scheduled collections</h3>
+            <span class="svc__price">from $45</span>
+          </div>
+          <p>Locked consoles on site, emptied weekly, biweekly or monthly.</p>
+          <ul>
+            <li>Consoles and 64-gallon bins supplied free</li>
+            <li>Only the key holder can open a console</li>
+            <li>Pause or cancel any time — no lock-in</li>
+          </ul>
+          <span class="svc__for">Any business producing confidential paper weekly</span>
+        </article>
+
+        <article class="svc reveal" style="--d:70ms">
+          <div class="svc__top">
+            <h3>One-time purge</h3>
+            <span class="svc__price">quoted</span>
+          </div>
+          <p>Years of backlog cleared in a single scheduled visit.</p>
+          <ul>
+            <li>Quoted from a photo or a quick site visit</li>
+            <li>Whole filing cabinets and pallets welcome</li>
+            <li>Same-week slots for urgent jobs</li>
+          </ul>
+          <span class="svc__for">Office moves · closures · storage clear-outs</span>
+        </article>
+
+        <article class="svc reveal" style="--d:140ms">
+          <div class="svc__top">
+            <h3>Hard drive &amp; media destruction</h3>
+            <span class="svc__price">from $15</span>
+          </div>
+          <p>Drives, tapes, phones and USB sticks physically destroyed, serial numbers logged.</p>
+          <ul>
+            <li>Physical destruction, not a wipe</li>
+            <li>Every serial number on your certificate</li>
+            <li>Sent on for certified e-recycling</li>
+          </ul>
+          <span class="svc__for">IT refreshes · decommissioned laptops · old backups</span>
+        </article>
+
+        <article class="svc reveal" style="--d:210ms">
+          <div class="svc__top">
+            <h3>Specialty &amp; product destruction</h3>
+            <span class="svc__price">quoted</span>
+          </div>
+          <p>Uniforms, expired stock, prototypes, X-rays and branded goods.</p>
+          <ul>
+            <li>Branded uniforms and promotional stock</li>
+            <li>Prototypes, samples and recalled product</li>
+            <li>Witnessed destruction on request</li>
+          </ul>
+          <span class="svc__for">Retail · manufacturing · healthcare · marketing</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── how it works ───────────────────────── -->
+  <section class="section section--split" id="how">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> How it works</p>
+        <h2 class="h2">Three steps, and<br>you're <em>done.</em></h2>
+      </div>
+
+      <div class="specs">
+        <article class="spec reveal">
+          <span class="spec__n">01</span>
+          <h3>Get your price</h3>
+          <p>Use the estimator or call us. You get a fixed price within one business hour — not a range, and not "we'll see on the day".</p>
+        </article>
+        <article class="spec reveal" style="--d:80ms">
+          <span class="spec__n">02</span>
+          <h3>We collect</h3>
+          <p>A uniformed, background-checked crew arrives in the agreed window and does the lifting. Your material goes straight into a locked container.</p>
+        </article>
+        <article class="spec reveal" style="--d:160ms">
+          <span class="spec__n">03</span>
+          <h3>Shredded and certified</h3>
+          <p>Cross-cut to 5/16&quot; particles. Watch it happen at your curb if you like. Your Certificate of Destruction is emailed the same day.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── stats ───────────────────────── -->
+  <section class="stats">
+    <div class="shell stats__grid">
+      <div class="stat reveal"><b data-count="1" data-decimals="0" data-suffix=" hr">0</b><span>Reply, in business hours</span></div>
+      <div class="stat reveal" style="--d:70ms"><b data-count="100" data-decimals="0" data-suffix="%">0</b><span>Paper recycled, not landfilled</span></div>
+      <div class="stat reveal" style="--d:140ms"><b data-count="50" data-decimals="0" data-suffix=" km">0</b><span>We'll travel for bigger jobs</span></div>
+      <div class="stat reveal" style="--d:210ms"><b data-count="0" data-decimals="0" data-suffix="" data-plain="None">0</b><span>Contracts to sign</span></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── why us ───────────────────────── -->
+  <section class="section">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> Why us</p>
+        <h2 class="h2">Chain of custody you can<br>actually <em>watch.</em></h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile--wide reveal">
+          <div class="tile__body">
+            <h3>Locked from your hands to the shredder</h3>
+            <p>Your material goes into a sealed container and stays there until it is destroyed. No warehouse stop, no overnight storage, no third party handling it.</p>
+          </div>
+          <div class="chain" aria-hidden="true">
+            <div class="chain__step"><i></i><span>Your door</span></div>
+            <div class="chain__step"><i></i><span>Sealed container</span></div>
+            <div class="chain__step"><i></i><span>Shredder, at the curb</span></div>
+            <div class="chain__step chain__step--end"><i></i><span>Baled &amp; pulped</span></div>
+          </div>
+        </article>
+
+        <article class="tile reveal" style="--d:70ms">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>You can stand and watch</h3>
+          <p>We shred on-site, at your curb, while you are there. It costs nothing extra and it is the only way to be certain.</p>
+        </article>
+
+        <article class="tile tile--tall reveal" style="--d:140ms">
+          <div class="tile__body">
+            <h3>A certificate on every single job</h3>
+            <p>Date, volume, method and operator, emailed the same day. That is the document an auditor, insurer or regulator will ask you for.</p>
+          </div>
+          <div class="cert" aria-hidden="true">
+            <div class="cert__face">
+              <div class="cert__head">
+                <div>
+                  <p class="cert__kicker">Certificate of</p>
+                  <p class="cert__title">Destruction</p>
+                </div>
+                <div class="seal">
+                  <span class="seal__ring"></span>
+                  <span class="seal__mono">S</span>
+                </div>
+              </div>
+              <dl class="cert__rows">
+                <div><dt>Job</dt><dd>SR-2026-0418</dd></div>
+                <div><dt>Collected</dt><dd>Barrie, ON · 09:14</dd></div>
+                <div><dt>Volume</dt><dd>7 standard boxes</dd></div>
+                <div><dt>Method</dt><dd>Cross-cut, 5/16&quot; particle</dd></div>
+              </dl>
+              <div class="cert__foot">
+                <span class="cert__sig">Shredy Ready</span>
+                <span class="cert__stamp">Destroyed &amp; baled</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile reveal" style="--d:70ms">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v17M8 7h5.5a2.75 2.75 0 0 1 0 5.5h-3a2.75 2.75 0 0 0 0 5.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>The price is the price</h3>
+          <p>Fixed and confirmed in writing before we set off. No fuel levies, no per-minute charges, no invoice that quietly grew on the drive back.</p>
+        </article>
+
+        <article class="tile reveal" style="--d:140ms">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M4.8 20c.7-3.7 3.6-5.7 7.2-5.7s6.5 2 7.2 5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Our own vetted crew</h3>
+          <p>The person at your door is our employee — background-checked, uniformed and carrying ID. Never a subcontractor we haven't met.</p>
+        </article>
+
+        <article class="tile reveal" style="--d:210ms">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s7.5-4 7.5-10.2a7.5 7.5 0 0 0-15 0C4.5 16.5 12 20.5 12 20.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 13.5c0-3 1.8-5 4-5.5-.3 3-2 4.9-4 5.5Zm0 0c0-3-1.8-5-4-5.5.3 3 2 4.9 4 5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Recycled, not landfilled</h3>
+          <p>100% of the paper we shred is baled and pulped into new paper stock. Nothing confidential goes to landfill.</p>
+        </article>
+
+        <article class="tile reveal" style="--d:280ms">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 9.5h9v9h-9v-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 12.5h3.2l2.8 3v3h-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="18.5" r="1.7" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="18.5" r="1.7" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>We do the lifting</h3>
+          <p>Boxes carried out from wherever they are — basements, upper floors, the back of a storage unit. Stairs included, at no extra charge.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── local vs national ───────────────────────── -->
+  <section class="section section--split">
+    <div class="shell split-grid">
+      <div class="reveal">
+        <p class="eyebrow"><span class="dot"></span> Local, not a chain</p>
+        <h2 class="h2">The difference you<br>notice on the <em>phone.</em></h2>
+        <p class="section__sub section__sub--left">
+          National shredding companies quote by the minute and invoice after the fact.
+          We're in Barrie, we quote before we set off, and the person who answers
+          knows where your job is.
+        </p>
+        <a class="btn btn--primary" href="tel:+17055550123">Call (705) 555-0123</a>
+      </div>
+
+      <table class="vs reveal" style="--d:100ms">
+        <caption class="sr-only">How a national chain compares with Shredy Ready</caption>
+        <thead>
+          <tr><th scope="col">A national chain</th><th scope="col">Shredy Ready</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Call centre in another province</td><td>Someone in Barrie who knows your job</td></tr>
+          <tr><td>Quote by the minute, invoice after</td><td>Fixed price agreed in writing first</td></tr>
+          <tr><td>Annual contract that auto-renews</td><td>One job or a schedule — cancel any time</td></tr>
+          <tr><td>Fuel surcharges and levies</td><td>One number, everything included</td></tr>
+          <tr><td>A subcontractor you've never met</td><td>Our own uniformed, vetted crew</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── compliance ───────────────────────── -->
+  <section class="section">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> Why it's not optional</p>
+        <h2 class="h2">The law already says<br>you have to <em>destroy it.</em></h2>
+        <p class="section__sub">Four obligations that apply to businesses and public bodies
+          in Ontario. A Certificate of Destruction is how you show you met them.</p>
+      </div>
+
+      <div class="laws">
+        <article class="law reveal"><h3>PIPEDA</h3><p>Federal law requires personal information to be securely destroyed once you no longer need it.</p></article>
+        <article class="law reveal" style="--d:70ms"><h3>PHIPA</h3><p>Ontario health information custodians must dispose of records in a way that keeps them confidential.</p></article>
+        <article class="law reveal" style="--d:140ms"><h3>CRA retention</h3><p>Business records must be kept six years. After that, destroying them properly is on you.</p></article>
+        <article class="law reveal" style="--d:210ms"><h3>FIPPA &amp; MFIPPA</h3><p>Ontario public bodies and municipalities carry their own disposal duties for personal records.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── areas ───────────────────────── -->
+  <section class="section section--split" id="areas">
+    <div class="shell split-grid">
+      <div class="reveal">
+        <p class="eyebrow"><span class="dot"></span> Where we collect</p>
+        <h2 class="h2">Barrie, Orillia<br>&amp; <em>Innisfil.</em></h2>
+        <p class="section__sub section__sub--left">
+          Plus up to 50 km for larger jobs. Not sure if we reach you? Check your
+          postal code — and if it's outside, call anyway and we'll tell you honestly.
+        </p>
+
+        <form class="checker" id="checker" novalidate>
+          <label class="sr-only" for="pc">Postal code</label>
+          <input id="pc" name="pc" type="text" inputmode="text" autocomplete="postal-code"
+                 placeholder="L4M 1A1" maxlength="7" spellcheck="false">
+          <button class="btn btn--primary" type="submit">Check</button>
+          <p class="checker__msg" id="checker-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="towns reveal" style="--d:100ms">
+        <div class="town"><h3>Barrie</h3><span>L4M · L4N</span></div>
+        <div class="town"><h3>Orillia</h3><span>L3V</span></div>
+        <div class="town"><h3>Innisfil</h3><span>L9S</span></div>
+        <div class="town town--more"><h3>Further out?</h3><span>Up to 50 km — just ask</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── pricing ───────────────────────── -->
+  <section class="section" id="pricing">
+    <div class="shell">
+      <div class="section__head reveal">
+        <p class="eyebrow"><span class="dot"></span> Pricing</p>
+        <h2 class="h2">Fixed before we<br>set <em>off.</em></h2>
+        <p class="section__sub">No fuel levies, no per-minute charges, no contract.
+          Every job includes collection, shredding and your certificate.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <h3 class="plan__name">Home pickup</h3>
+          <p class="plan__price"><span>$</span>89<small>per pickup</small></p>
+          <p class="plan__note">Up to 5 standard boxes or bags</p>
+          <ul>
+            <li>$12 per extra box</li>
+            <li>No minimum volume — one bag is fine</li>
+            <li>We carry it out, stairs included</li>
+            <li>Certificate emailed the same day</li>
+          </ul>
+          <a class="btn btn--ghost btn--full" href="tel:+17055550123">Book a pickup</a>
+        </article>
+
+        <article class="plan plan--feature reveal" style="--d:80ms">
+          <span class="plan__badge">Most booked</span>
+          <h3 class="plan__name">Business purge</h3>
+          <p class="plan__price"><span>$</span>129<small>per purge</small></p>
+          <p class="plan__note">Up to 10 boxes or 2 full consoles</p>
+          <ul>
+            <li>$10 per extra box</li>
+            <li>Out-of-hours and weekend visits</li>
+            <li>Basements and upper floors included</li>
+            <li>Compliance documentation every visit</li>
+            <li>Same-week slots for urgent jobs</li>
+          </ul>
+          <a class="btn btn--primary btn--full" href="tel:+17055550123">Book a purge</a>
+        </article>
+
+        <article class="plan reveal" style="--d:160ms">
+          <h3 class="plan__name">Scheduled service</h3>
+          <p class="plan__price"><span>$</span>45<small>per visit</small></p>
+          <p class="plan__note">One locked console, on your schedule</p>
+          <ul>
+            <li>Consoles and 64-gallon bins free</li>
+            <li>Weekly, biweekly, monthly or on-call</li>
+            <li>Only the key holder can open it</li>
+            <li>Pause or cancel any time</li>
+          </ul>
+          <a class="btn btn--ghost btn--full" href="tel:+17055550123">Set up a schedule</a>
+        </article>
+      </div>
+
+      <p class="plans__aside reveal">
+        Hard drives and media from <strong>$15 per drive</strong>, serial numbers logged on
+        your certificate. Purges and specialty destruction quoted from a photo.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── faq ───────────────────────── -->
+  <section class="section" id="faq">
+    <div class="shell faq-grid">
+      <div class="reveal">
+        <p class="eyebrow"><span class="dot"></span> Questions</p>
+        <h2 class="h2">Before you<br><em>book.</em></h2>
+      </div>
+
+      <div class="faq reveal" style="--d:80ms">
+        <details>
+          <summary>Do I need to remove staples and paper clips?<span class="chev" aria-hidden="true"></span></summary>
+          <p>No. Staples, paper clips, elastic bands, folders and binder clips all go through the shredder fine. Please do take out ring binders, box files and anything metal bigger than a bulldog clip.</p>
+        </details>
+        <details>
+          <summary>Can I watch my documents being destroyed?<span class="chev" aria-hidden="true"></span></summary>
+          <p>Yes, and we'd encourage it. On-site jobs are shredded in the truck at your curb and you're welcome to stand and watch the whole thing. It's the simplest possible proof the job was done.</p>
+        </details>
+        <details>
+          <summary>What is a Certificate of Destruction, and why does it matter?<span class="chev" aria-hidden="true"></span></summary>
+          <p>It's a dated record of what was destroyed, when, how and by whom. If a regulator, auditor or insurer ever asks how you disposed of confidential records, that certificate is your answer. We email one after every job at no extra charge.</p>
+        </details>
+        <details>
+          <summary>How much paper is in a standard box?<span class="chev" aria-hidden="true"></span></summary>
+          <p>A standard file box (about 12&quot; × 15&quot; × 10&quot;) holds roughly 30 lbs of paper — around 3,500 sheets. A full kitchen bin liner is about two-thirds of a box. If you're unsure, send a photo and we'll size it for you.</p>
+        </details>
+        <details>
+          <summary>How quickly can you come out?<span class="chev" aria-hidden="true"></span></summary>
+          <p>We answer every request within one business hour during business hours, and can usually offer next-day pickup. If it's urgent, call — we hold slots back for exactly that.</p>
+        </details>
+        <details>
+          <summary>How securely is the paper actually shredded?<span class="chev" aria-hidden="true"></span></summary>
+          <p>Documents are cross-cut to 5/16&quot; particles, which reduces a page to thousands of unreadable fragments. The shredded material is then mixed with tonnes of other paper and baled, which makes reconstruction impossible in practice.</p>
+        </details>
+        <details>
+          <summary>Do you shred anything besides paper?<span class="chev" aria-hidden="true"></span></summary>
+          <p>Yes — hard drives, SSDs, backup tapes, phones, USB sticks, ID badges, X-rays, uniforms and branded stock. If you're not sure whether we take something, ask; the answer is usually yes.</p>
+        </details>
+        <details>
+          <summary>Do I have to sign a contract?<span class="chev" aria-hidden="true"></span></summary>
+          <p>Not for a one-off pickup or purge — book it, we do it, that's the end of the arrangement. Scheduled service runs on a rolling basis you can pause or cancel whenever you like.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── cta ───────────────────────── -->
+  <section class="cta" id="book">
+    <div class="cta__aura" aria-hidden="true"></div>
+    <div class="shell cta__inner reveal">
+      <h2 class="display display--sm">Book it, and stop<br>thinking about <em>it.</em></h2>
+      <p>Answered within one business hour. Next-day pickup in most cases,
+        across Barrie, Orillia and Innisfil.</p>
+
+      <div class="cta__actions">
+        <a class="btn btn--primary btn--lg" href="tel:+17055550123">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          Call (705) 555-0123
+        </a>
+        <a class="btn btn--ghost btn--lg" href="mailto:hello@shredyready.com">Email us instead</a>
+      </div>
+
+      <p class="fineprint">Mon–Fri 7:00am–6:00pm · Sat 8:00am–2:00pm · Licensed, insured to $2M,
+        and every crew member background-checked.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ───────────────────────── footer ───────────────────────── -->
+<footer class="foot">
+  <div class="shell foot__inner">
+    <div class="foot__brand">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__word">Shredy&nbsp;Ready</span>
+      </a>
+      <p>Secure document shredding, picked up from your door across Barrie, Orillia and Innisfil.</p>
+      <a class="foot__phone" href="tel:+17055550123">(705) 555-0123</a>
+      <a class="foot__mail" href="mailto:hello@shredyready.com">hello@shredyready.com</a>
+    </div>
+
+    <nav class="foot__cols" aria-label="Footer">
+      <div>
+        <h4>Services</h4>
+        <a href="#services">Home pickup</a><a href="#services">Business shredding</a><a href="#services">Scheduled collections</a><a href="#services">Hard drive destruction</a>
+      </div>
+      <div>
+        <h4>Areas</h4>
+        <a href="#areas">Barrie</a><a href="#areas">Orillia</a><a href="#areas">Innisfil</a><a href="#areas">Within 50 km</a>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <span class="foot__line">Mon – Fri · 7:00am – 6:00pm</span>
+        <span class="foot__line">Saturday · 8:00am – 2:00pm</span>
+        <span class="foot__line">Sunday · Closed</span>
+      </div>
+    </nav>
+  </div>
+
+  <div class="shell foot__base">
+    <small>© 2026 Shredy Ready LLC. Licensed and insured · Locally owned since 2026.</small>
+    <small>Serving Barrie, Orillia, Innisfil and surrounding Simcoe County.</small>
+  </div>
+</footer>
+
+<!-- sticky call bar, small screens only -->
+<a class="callbar" href="tel:+17055550123">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+  <span><strong>Call (705) 555-0123</strong><small>Free quote · answered in 1 business hour</small></span>
+</a>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
