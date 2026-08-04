@@ -618,10 +618,10 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .strip__row span{
   font-size:.83rem; font-weight:500;
   letter-spacing:.24em;
-  color:rgba(244,242,238,.3);
+  color:var(--text-mute);
   transition:color .35s;
 }
-.strip:hover .strip__row span{ color:rgba(244,242,238,.5); }
+.strip:hover .strip__row span{ color:var(--text-dim); }
 @keyframes slide{ to{ transform:translateX(-50%); } }
 
 /* ── section scaffolding ────────────────────────────────── */
@@ -976,7 +976,7 @@ input[type=range]:hover::-webkit-slider-thumb{ transform:scale(1.12); }
   width:1px;
   background:linear-gradient(rgba(29,111,224,.5), rgba(29,111,224,.14));
 }
-.chain__step--end i{ background:var(--text); box-shadow:0 0 0 4px rgba(244,242,238,.08); }
+.chain__step--end i{ background:var(--text); box-shadow:0 0 0 4px rgba(16,48,99,.09); }
 .chain__step--end{ color:var(--text); }
 
 /* ── local vs national ──────────────────────────────────── */
@@ -1125,7 +1125,7 @@ input[type=range]:hover::-webkit-slider-thumb{ transform:scale(1.12); }
   padding:5px 13px;
   border-radius:999px;
   background:var(--accent);
-  color:#071021;
+  color:#fff;
   font-size:.68rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
 }
 .plan__name{ font-size:1.02rem; font-weight:600; letter-spacing:-.02em; margin:0 0 14px; }
@@ -1452,5 +1452,7 @@ input[type=range]:hover::-webkit-slider-thumb{ transform:scale(1.12); }
     scroll-behavior:auto !important;
   }
   .reveal{ opacity:1; transform:none; }
-  .card--front{ animation:none; }
+  .shredder,
+  .sheet,
+  .shreds i{ animation:none; }
 }
