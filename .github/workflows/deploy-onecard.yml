@@ -1,0 +1,58 @@
+name: Deploy OneCard to GitHub Pages
+
+# Publishes the OneCard landing page to the `gh-pages` branch, which is the
+# repository's Pages publishing source.
+#
+# There is no build step: the site is plain HTML, CSS, JS and self-hosted
+# fonts, so this workflow copies the files verbatim. Every path in the page is
+# relative (`assets/...`) and every link is a same-page anchor, so the site
+# works unchanged under the project-page prefix `/shredding/` without any
+# base-path rewriting.
+#
+# Note: `.github/workflows/deploy.yml` on the shredy-ready-website branch
+# publishes a different project to this same branch, and force-pushes. Whichever
+# of the two runs last owns the site. Triggers here are deliberately limited to
+# this branch so a push to `main` cannot start a race between them.
+
+on:
+  push:
+    branches:
+      - claude/onecard-credit-card-design-6dyfuv
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Assemble the site
+        run: |
+          mkdir -p out
+          cp index.html out/
+          cp -r assets out/
+          # Stops the Jekyll pass from touching anything.
+          touch out/.nojekyll
+          echo "Publishing:"
+          find out -type f | sort
+
+      - name: Publish to the gh-pages branch
+        run: |
+          cd out
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy OneCard ${GITHUB_SHA::7}"
+          # Force-push: this branch holds published output only, so it should
+          # always match the newest deploy exactly.
+          git push -f \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" \
+            gh-pages
