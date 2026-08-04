@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shredy Ready — Secure document shredding in Barrie, Orillia &amp; Innisfil</title>
 <meta name="description" content="Local document shredding with free pickup across Barrie, Orillia and Innisfil. We collect your paperwork, shred it securely, and email your Certificate of Destruction the same day. Fixed prices, no contracts.">
-<meta name="theme-color" content="#08080a">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="assets/fonts/inter-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0c'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23d9bd8b' text-anchor='middle'>S</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d6fe0'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23ffffff' text-anchor='middle'>S</text></svg>">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
 
 <!-- ───────────────────────── nav ───────────────────────── -->
 <header class="nav" id="nav">
@@ -37,7 +36,7 @@
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <span>(705) 555-0123</span>
       </a>
-      <a class="btn btn--light btn--sm" href="#quote">Get a price</a>
+      <a class="btn btn--primary btn--sm" href="#quote">Get a price</a>
       <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
         <span></span><span></span>
       </button>
@@ -66,7 +65,7 @@
         </p>
 
         <div class="hero__cta reveal" style="--d:180ms">
-          <a class="btn btn--light btn--lg" href="tel:+17055550123">
+          <a class="btn btn--primary btn--lg" href="tel:+17055550123">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
             Call (705) 555-0123
           </a>
@@ -83,33 +82,36 @@
       <div class="hero__visual reveal" style="--d:140ms">
         <div class="stage" id="stage">
 
-          <div class="cert" id="cert">
-            <div class="cert__face">
-              <div class="cert__sheen" aria-hidden="true"></div>
-
-              <div class="cert__head">
-                <div>
-                  <p class="cert__kicker">Certificate of</p>
-                  <p class="cert__title">Destruction</p>
-                </div>
-                <div class="seal" aria-hidden="true">
-                  <span class="seal__ring"></span>
-                  <span class="seal__mono">S</span>
-                </div>
+          <div class="shredder" id="shredder" role="img"
+               aria-label="A confidential document feeding into a shredder, coming out as strips">
+            <!-- the sheet is clipped by this box, so it looks swallowed by the slot -->
+            <div class="feed" aria-hidden="true">
+              <div class="sheet">
+                <span class="sheet__stamp">Confidential</span>
+                <span class="sheet__line" style="--w:88%"></span>
+                <span class="sheet__line" style="--w:96%"></span>
+                <span class="sheet__line" style="--w:72%"></span>
+                <span class="sheet__line" style="--w:92%"></span>
+                <span class="sheet__line" style="--w:64%"></span>
+                <span class="sheet__line" style="--w:90%"></span>
+                <span class="sheet__line" style="--w:78%"></span>
               </div>
+            </div>
 
-              <dl class="cert__rows">
-                <div><dt>Job</dt><dd>SR-2026-0418</dd></div>
-                <div><dt>Collected</dt><dd>Barrie, ON · 09:14</dd></div>
-                <div><dt>Volume</dt><dd>7 standard boxes</dd></div>
-                <div><dt>Method</dt><dd>Cross-cut, 5/16&quot; particle</dd></div>
-                <div><dt>Witnessed</dt><dd>On-site, at the curb</dd></div>
-              </dl>
-
-              <div class="cert__foot">
-                <span class="cert__sig">Shredy Ready</span>
-                <span class="cert__stamp">Destroyed &amp; baled</span>
+            <div class="machine" aria-hidden="true">
+              <div class="machine__slot"></div>
+              <div class="machine__face">
+                <span class="machine__brand">Shredy Ready</span>
+                <span class="machine__led"></span>
               </div>
+            </div>
+
+            <div class="shreds" aria-hidden="true">
+              <i style="--h:64%"></i><i style="--h:74%"></i><i style="--h:79%"></i><i style="--h:85%"></i><i style="--h:64%"></i><i style="--h:98%"></i><i style="--h:86%"></i><i style="--h:58%"></i>
+              <i style="--h:60%"></i><i style="--h:90%"></i><i style="--h:56%"></i><i style="--h:80%"></i><i style="--h:56%"></i><i style="--h:80%"></i><i style="--h:82%"></i><i style="--h:94%"></i>
+              <i style="--h:58%"></i><i style="--h:62%"></i><i style="--h:62%"></i><i style="--h:88%"></i><i style="--h:67%"></i><i style="--h:61%"></i><i style="--h:56%"></i><i style="--h:69%"></i>
+              <i style="--h:57%"></i><i style="--h:87%"></i><i style="--h:55%"></i><i style="--h:79%"></i><i style="--h:95%"></i><i style="--h:66%"></i><i style="--h:86%"></i><i style="--h:73%"></i>
+              <i style="--h:58%"></i><i style="--h:96%"></i><i style="--h:89%"></i><i style="--h:80%"></i><i style="--h:62%"></i><i style="--h:99%"></i><i style="--h:70%"></i><i style="--h:59%"></i>
             </div>
           </div>
 
@@ -118,7 +120,7 @@
             <div><strong>Locked at your door</strong><small>Sealed container · no depot stop</small></div>
           </div>
           <div class="chit chit--b" aria-hidden="true">
-            <span class="chit__icon chit__icon--gold">↻</span>
+            <span class="chit__icon chit__icon--alt">↻</span>
             <div><strong>Baled for recycling</strong><small>100% pulped into new paper</small></div>
           </div>
         </div>
@@ -173,7 +175,7 @@
           <p class="est__resultLabel">Estimated total</p>
           <p class="est__price" id="est-price">$89 – $102</p>
           <p class="est__note" id="est-note">Covers the visit plus up to 5 boxes.</p>
-          <a class="btn btn--light btn--full" href="tel:+17055550123">Call to confirm this price</a>
+          <a class="btn btn--primary btn--full" href="tel:+17055550123">Call to confirm this price</a>
           <p class="est__fine">Estimate only. We fix the price in writing before we set off —
             it never grows on the drive back.</p>
         </div>
@@ -345,25 +347,43 @@
           <p>We shred on-site, at your curb, while you are there. It costs nothing extra and it is the only way to be certain.</p>
         </article>
 
-        <article class="tile reveal" style="--d:140ms">
-          <div class="ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M5.5 3.5h13v17l-6.5-3-6.5 3v-17Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9h6M9 12.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <article class="tile tile--tall reveal" style="--d:140ms">
+          <div class="tile__body">
+            <h3>A certificate on every single job</h3>
+            <p>Date, volume, method and operator, emailed the same day. That is the document an auditor, insurer or regulator will ask you for.</p>
           </div>
-          <h3>A certificate on every single job</h3>
-          <p>Date, volume, method and operator, emailed the same day. That is the document an auditor, insurer or regulator will ask you for.</p>
+          <div class="cert" aria-hidden="true">
+            <div class="cert__face">
+              <div class="cert__head">
+                <div>
+                  <p class="cert__kicker">Certificate of</p>
+                  <p class="cert__title">Destruction</p>
+                </div>
+                <div class="seal">
+                  <span class="seal__ring"></span>
+                  <span class="seal__mono">S</span>
+                </div>
+              </div>
+              <dl class="cert__rows">
+                <div><dt>Job</dt><dd>SR-2026-0418</dd></div>
+                <div><dt>Collected</dt><dd>Barrie, ON · 09:14</dd></div>
+                <div><dt>Volume</dt><dd>7 standard boxes</dd></div>
+                <div><dt>Method</dt><dd>Cross-cut, 5/16&quot; particle</dd></div>
+              </dl>
+              <div class="cert__foot">
+                <span class="cert__sig">Shredy Ready</span>
+                <span class="cert__stamp">Destroyed &amp; baled</span>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article class="tile tile--tall reveal" style="--d:70ms">
-          <div class="tile__body">
-            <h3>The price is the price</h3>
-            <p>Fixed and confirmed in writing before we set off. No fuel levies, no per-minute charges, no invoice that quietly grew on the drive back.</p>
+        <article class="tile reveal" style="--d:70ms">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v17M8 7h5.5a2.75 2.75 0 0 1 0 5.5h-3a2.75 2.75 0 0 0 0 5.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </div>
-          <div class="split" aria-hidden="true">
-            <div class="split__row"><span>Quoted Tuesday</span><b>$149.00</b></div>
-            <div class="split__row"><span>Fuel surcharge</span><b class="split__zero">$0.00</b></div>
-            <div class="split__row"><span>Per-minute overage</span><b class="split__zero">$0.00</b></div>
-            <div class="split__row split__row--total"><span>Invoiced Thursday</span><b>$149.00</b></div>
-          </div>
+          <h3>The price is the price</h3>
+          <p>Fixed and confirmed in writing before we set off. No fuel levies, no per-minute charges, no invoice that quietly grew on the drive back.</p>
         </article>
 
         <article class="tile reveal" style="--d:140ms">
@@ -381,6 +401,14 @@
           <h3>Recycled, not landfilled</h3>
           <p>100% of the paper we shred is baled and pulped into new paper stock. Nothing confidential goes to landfill.</p>
         </article>
+
+        <article class="tile reveal" style="--d:280ms">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 9.5h9v9h-9v-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 12.5h3.2l2.8 3v3h-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="18.5" r="1.7" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="18.5" r="1.7" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>We do the lifting</h3>
+          <p>Boxes carried out from wherever they are — basements, upper floors, the back of a storage unit. Stairs included, at no extra charge.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -396,7 +424,7 @@
           We're in Barrie, we quote before we set off, and the person who answers
           knows where your job is.
         </p>
-        <a class="btn btn--light" href="tel:+17055550123">Call (705) 555-0123</a>
+        <a class="btn btn--primary" href="tel:+17055550123">Call (705) 555-0123</a>
       </div>
 
       <table class="vs reveal" style="--d:100ms">
@@ -449,7 +477,7 @@
           <label class="sr-only" for="pc">Postal code</label>
           <input id="pc" name="pc" type="text" inputmode="text" autocomplete="postal-code"
                  placeholder="L4M 1A1" maxlength="7" spellcheck="false">
-          <button class="btn btn--light" type="submit">Check</button>
+          <button class="btn btn--primary" type="submit">Check</button>
           <p class="checker__msg" id="checker-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -499,7 +527,7 @@
             <li>Compliance documentation every visit</li>
             <li>Same-week slots for urgent jobs</li>
           </ul>
-          <a class="btn btn--light btn--full" href="tel:+17055550123">Book a purge</a>
+          <a class="btn btn--primary btn--full" href="tel:+17055550123">Book a purge</a>
         </article>
 
         <article class="plan reveal" style="--d:160ms">
@@ -577,7 +605,7 @@
         across Barrie, Orillia and Innisfil.</p>
 
       <div class="cta__actions">
-        <a class="btn btn--light btn--lg" href="tel:+17055550123">
+        <a class="btn btn--primary btn--lg" href="tel:+17055550123">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
           Call (705) 555-0123
         </a>

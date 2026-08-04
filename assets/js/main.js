@@ -49,11 +49,11 @@
     reveals.forEach((el) => io.observe(el));
   }
 
-  /* ── certificate: cursor-tracked 3D tilt ────────────── */
-  const stage = $('#stage');
-  const cert  = $('#cert');
+  /* ── shredder: cursor-tracked 3D tilt ───────────────── */
+  const stage    = $('#stage');
+  const shredder = $('#shredder');
 
-  if (stage && cert && !reduced && window.matchMedia('(hover: hover)').matches) {
+  if (stage && shredder && !reduced && window.matchMedia('(hover: hover)').matches) {
     let raf = null;
 
     const tilt = (e) => {
@@ -62,18 +62,18 @@
         const r = stage.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width  - 0.5;   // -0.5 … 0.5
         const py = (e.clientY - r.top)  / r.height - 0.5;
-        cert.style.setProperty('--ry', `${(px * 26 - 6).toFixed(2)}deg`);
-        cert.style.setProperty('--rx', `${(-py * 18 + 3).toFixed(2)}deg`);
+        shredder.style.setProperty('--ry', `${(px * 22 - 5).toFixed(2)}deg`);
+        shredder.style.setProperty('--rx', `${(-py * 15 + 3).toFixed(2)}deg`);
         raf = null;
       });
     };
 
-    stage.addEventListener('pointerenter', () => cert.classList.add('is-tracking'));
+    stage.addEventListener('pointerenter', () => shredder.classList.add('is-tracking'));
     stage.addEventListener('pointermove', tilt);
     stage.addEventListener('pointerleave', () => {
-      cert.classList.remove('is-tracking');
-      cert.style.removeProperty('--rx');
-      cert.style.removeProperty('--ry');
+      shredder.classList.remove('is-tracking');
+      shredder.style.removeProperty('--rx');
+      shredder.style.removeProperty('--ry');
     });
   }
 

@@ -72,19 +72,25 @@ every `tel:+17055550123` link and its visible text.
 
 ## Design
 
-Tokens sit at the top of `styles.css`: near-black (`--ink`), warm off-white
-(`--paper`), champagne (`--gold`). Inter for UI, Instrument Serif italic for the
-last phrase of each heading.
+Blue and white. Tokens sit at the top of `styles.css`: white page (`--bg`), a
+light blue tint for bands and cards (`--bg-2`), navy text (`--text`) and a
+single blue accent (`--accent`). Shadows are soft and blue-tinted rather than
+black — on a white page a black shadow reads as dirt. Inter for UI, Instrument
+Serif italic for the last phrase of each heading.
 
-The hero object is a Certificate of Destruction rendered in CSS — warm paper
-stock against the dark page, gold seal, laid-paper texture, a specular sweep on
-a loop. It is what the business actually sells, so it earns the space.
+The hero object is a shredder rendered entirely in CSS: a CONFIDENTIAL sheet
+feeds down into the slot on a loop, is clipped at the blade line so it looks
+swallowed, and hangs below as blue-grey ribbons that sway on co-prime timings so
+they never move as one block. The machine body stays dark navy — that contrast
+against the white page is what makes the object read.
+
+The Certificate of Destruction is reused, smaller, inside the feature grid.
 
 ## Interactions
 
 - Quote estimator — box count and home/business toggle, priced from the rates above
 - Postal code checker, matching forward sortation area prefixes
-- Cursor-tracked 3D tilt on the certificate (pointer devices only)
+- Cursor-tracked 3D tilt on the shredder (pointer devices only)
 - Scroll reveals, animated counters, pointer-follow glow on the feature tiles
 - FAQ accordion, one panel open at a time
 - Sticky call bar under 860px — phone leads convert far better than form fills
@@ -98,3 +104,4 @@ a loop. It is what the business actually sells, so it earns the space.
 - Segmented control is a labelled radio group with `aria-checked`; the estimate
   and checker results announce via `aria-live`
 - Verified no horizontal overflow from 320px to 1920px
+- Every sampled text/background pair meets WCAG AA contrast
