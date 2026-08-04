@@ -149,28 +149,28 @@ export function QuoteForm({
   // inherit it and disappear against the white card.
   const shell =
     variant === "card"
-      ? "bg-white text-ink rounded-lg shadow-form border border-line"
+      ? "bg-white text-ink rounded-lg shadow-lift border border-line"
       : "bg-white text-ink rounded-lg border border-line";
 
   /* ---------------------------------------------------------------- done -- */
   if (status === "sent") {
     return (
       <div className={`${shell} p-7 md:p-8`}>
-        <span className="inline-flex size-12 items-center justify-center rounded-full bg-verify-tint text-verify">
+        <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent">
           <Icon name="check" className="size-7" strokeWidth={2.5} />
         </span>
         <h3 className="mt-5 text-2xl">Got it — we&apos;re on it.</h3>
-        <p className="mt-3 leading-relaxed text-slate">
+        <p className="mt-3 leading-relaxed text-muted">
           Your request is in. We reply within{" "}
           <strong className="text-ink">{site.promises.responseTime}</strong>{" "}
           during business hours with a fixed price and the earliest slot we can
           offer.
         </p>
-        <div className="mt-6 rounded-sm border border-line bg-paper p-4">
-          <p className="text-sm text-slate">
+        <div className="mt-6 rounded-sm border border-line bg-surface-2 p-4">
+          <p className="text-sm text-muted">
             In a hurry? Calling is always faster.
           </p>
-          <a href={telHref} className="btn btn-action btn-block mt-3">
+          <a href={telHref} className="btn btn-primary btn-block mt-3">
             <Icon name="phone" className="size-5" />
             {site.phone}
           </a>
@@ -184,14 +184,14 @@ export function QuoteForm({
   return (
     <div className={`${shell} overflow-hidden`}>
       {/* Progress */}
-      <div className="border-b border-line bg-paper px-6 pt-5 pb-4 md:px-7">
+      <div className="border-b border-line px-6 pt-6 pb-5 md:px-7">
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className="font-display text-lg font-bold">
+          <h3 className="font-display text-lg font-semibold">
             {step === 1 && "Get an instant price"}
             {step === 2 && "Where and when?"}
             {step === 3 && "Where do we send it?"}
           </h3>
-          <span className="shrink-0 text-sm font-semibold text-slate">
+          <span className="shrink-0 text-sm text-muted">
             Step {step} of 3
           </span>
         </div>
@@ -207,7 +207,7 @@ export function QuoteForm({
             <span
               key={n}
               className={`h-1.5 flex-1 rounded-full ${
-                n <= step ? "bg-action" : "bg-line-2"
+                n <= step ? "bg-ink" : "bg-line"
               }`}
             />
           ))}
@@ -229,7 +229,7 @@ export function QuoteForm({
         {/* ------------------------------------------------------- step 1 -- */}
         {step === 1 && (
           <>
-            <div className="mb-5 inline-flex rounded-sm border-2 border-line p-0.5">
+            <div className="mb-6 inline-flex rounded-sm bg-surface-2 p-1">
               {(
                 [
                   ["home", "For my home"],
@@ -241,10 +241,10 @@ export function QuoteForm({
                   type="button"
                   onClick={() => setType(value)}
                   aria-pressed={type === value}
-                  className={`rounded-xs px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  className={`rounded-xs px-3.5 py-1.5 text-sm font-medium transition-colors ${
                     type === value
-                      ? "bg-navy text-white"
-                      : "text-slate hover:text-ink"
+                      ? "bg-white text-ink shadow-xs"
+                      : "text-muted hover:text-ink"
                   }`}
                 >
                   {label}
@@ -265,7 +265,7 @@ export function QuoteForm({
                   <span
                     className={`inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${
                       tier === t.id
-                        ? "border-navy bg-navy text-white"
+                        ? "border-ink bg-ink text-white"
                         : "border-line-2"
                     }`}
                   >
@@ -274,10 +274,10 @@ export function QuoteForm({
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-display text-[0.9375rem] leading-tight font-bold text-ink">
+                    <span className="block text-[0.9375rem] leading-tight font-medium text-ink">
                       {t.label}
                     </span>
-                    <span className="mt-0.5 block text-[0.8125rem] leading-tight text-slate">
+                    <span className="mt-0.5 block text-[0.8125rem] leading-tight text-muted">
                       {t.hint}
                     </span>
                   </span>
@@ -287,14 +287,12 @@ export function QuoteForm({
 
             {/* The payoff, delivered before anything is asked for. */}
             {estimate && (
-              <div className="mt-5 rounded-sm border-2 border-verify/25 bg-verify-tint p-4">
-                <p className="text-sm font-semibold text-verify">
-                  Your estimate
-                </p>
-                <p className="tnum mt-1 font-display text-3xl font-extrabold text-ink">
+              <div className="mt-5 rounded-md bg-accent-soft p-5">
+                <p className="text-sm font-medium text-accent">Your estimate</p>
+                <p className="tnum mt-1 font-display text-4xl font-semibold text-ink">
                   {formatEstimate(estimate)}
                 </p>
-                <p className="mt-2 text-[0.8125rem] leading-relaxed text-slate">
+                <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted">
                   {estimate.note}
                 </p>
               </div>
@@ -302,14 +300,14 @@ export function QuoteForm({
 
             <button
               type="button"
-              className="btn btn-action btn-lg btn-block mt-5"
+              className="btn btn-primary btn-lg btn-block mt-5"
               disabled={!tier}
               onClick={() => setStep(2)}
             >
               {tier ? "Continue" : "Pick a size to see your price"}
               {tier && <Icon name="arrow-right" className="size-5" />}
             </button>
-            <p className="mt-3 text-center text-[0.8125rem] text-slate">
+            <p className="mt-3 text-center text-[0.8125rem] text-muted">
               No obligation. We don&apos;t ask for your details until step 3.
             </p>
           </>
@@ -332,13 +330,13 @@ export function QuoteForm({
                 inputMode="text"
               />
               {area.status === "covered" && (
-                <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-verify">
+                <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-accent">
                   <Icon name="check" className="size-4" strokeWidth={3} />
                   Yes — we cover {area.town}.
                 </p>
               )}
               {area.status === "unknown" && location.trim().length > 2 && (
-                <p className="mt-2 text-sm text-slate">
+                <p className="mt-2 text-sm text-muted">
                   That&apos;s outside our usual routes — send it anyway and
                   we&apos;ll tell you honestly if we can get to you.
                 </p>
@@ -363,14 +361,14 @@ export function QuoteForm({
             </div>
 
             {estimate && (
-              <p className="mb-5 rounded-sm bg-paper px-4 py-3 text-sm text-slate">
+              <p className="mb-5 rounded-sm bg-surface-2 px-4 py-3 text-sm text-muted">
                 <span className="font-semibold text-ink">
                   {tierLabel} · {formatEstimate(estimate)}
                 </span>
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="ml-2 font-semibold text-navy-light underline underline-offset-2"
+                  className="ml-2 font-semibold text-accent underline underline-offset-2"
                 >
                   change
                 </button>
@@ -387,7 +385,7 @@ export function QuoteForm({
               </button>
               <button
                 type="button"
-                className="btn btn-action flex-1"
+                className="btn btn-primary flex-1"
                 disabled={!location.trim()}
                 onClick={() => setStep(3)}
               >
@@ -452,7 +450,7 @@ export function QuoteForm({
                 />
               </div>
               <details className="text-sm">
-                <summary className="cursor-pointer font-semibold text-navy-light">
+                <summary className="cursor-pointer font-semibold text-accent">
                   Add a note (stairs, parking, a deadline…)
                 </summary>
                 <textarea
@@ -467,7 +465,7 @@ export function QuoteForm({
             {status === "error" && (
               <p
                 role="alert"
-                className="mt-4 rounded-sm border-2 border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+                className="mt-4 rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
               >
                 That didn&apos;t send — {errorMessage}. Please call {site.phone}{" "}
                 and we&apos;ll take the details over the phone.
@@ -485,7 +483,7 @@ export function QuoteForm({
               </button>
               <button
                 type="submit"
-                className="btn btn-action flex-1"
+                className="btn btn-primary flex-1"
                 disabled={sending}
                 aria-busy={sending}
               >
@@ -493,7 +491,7 @@ export function QuoteForm({
               </button>
             </div>
 
-            <p className="mt-4 text-[0.75rem] leading-relaxed text-slate-2">
+            <p className="mt-4 text-[0.75rem] leading-relaxed text-muted-2">
               We use your details to quote this job and nothing else — never
               sold, never shared. See our{" "}
               <a href="/privacy" className="underline underline-offset-2">

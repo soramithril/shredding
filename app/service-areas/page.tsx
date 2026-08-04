@@ -23,7 +23,7 @@ export default function ServiceAreasPage() {
         lede={`Regular routes through the towns below, and up to ${site.serviceRadius} beyond them for larger jobs. If you're on the edge of the map, ask — we'll give you a straight yes or no.`}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href="/quote" className="btn btn-action btn-lg">
+          <Link href="/quote" className="btn btn-primary btn-lg">
             Check my address
             <Icon name="arrow-right" className="size-4" />
           </Link>
@@ -52,21 +52,21 @@ export default function ServiceAreasPage() {
                   className="card card-raise group flex items-center justify-between gap-4 p-5"
                 >
                   <span className="flex items-center gap-3.5">
-                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-paper text-navy transition-colors group-hover:bg-action group-hover:text-ink">
+                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-surface-2 text-ink transition-colors group-hover:bg-accent group-hover:text-ink">
                       <Icon name="map-pin" className="size-[1.125rem]" />
                     </span>
                     <span>
-                      <span className="block font-display font-bold text-ink">
+                      <span className="block font-display font-semibold text-ink">
                         {area.town}
                       </span>
-                      <span className="mt-0.5 block text-[0.8125rem] text-slate">
+                      <span className="mt-0.5 block text-[0.8125rem] text-muted">
                         {area.zips.join(" · ")}
                       </span>
                     </span>
                   </span>
                   <Icon
                     name="arrow-right"
-                    className="size-4 shrink-0 text-slate-2 transition-transform group-hover:translate-x-1 group-hover:text-ink"
+                    className="size-4 shrink-0 text-muted-2 transition-transform group-hover:translate-x-1 group-hover:text-ink"
                   />
                 </Link>
               </Reveal>
@@ -76,9 +76,9 @@ export default function ServiceAreasPage() {
       </Section>
 
       {/* Outside the area */}
-      <Section tone="navy" size="sm">
+      <Section tone="ink" size="sm">
         <div
-          className="envelope pointer-events-none absolute inset-0"
+          className=" pointer-events-none absolute inset-0"
           aria-hidden="true"
         />
         <div className="wrap relative">
@@ -90,10 +90,10 @@ export default function ServiceAreasPage() {
             />
 
             <Reveal delay={120}>
-              <div className="rounded-lg border border-paper/12 bg-paper/[0.04] p-8">
+              <div className="rounded-lg border border-paper/12 bg-surface-2/[0.04] p-8">
                 <h3 className="text-lg">Two ways to find out in a minute</h3>
                 <div className="mt-6 flex flex-col gap-3">
-                  <Link href="/quote" className="btn btn-action">
+                  <Link href="/quote" className="btn btn-primary">
                     Send us your address
                     <Icon name="arrow-right" className="size-4" />
                   </Link>

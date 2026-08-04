@@ -15,21 +15,21 @@ export function Section({
 }: {
   children: ReactNode;
   className?: string;
-  tone?: "white" | "paper" | "navy" | "navy-deep";
+  tone?: "white" | "soft" | "ink";
   size?: "sm" | "md" | "lg";
   id?: string;
 }) {
   const tones = {
     white: "bg-white text-ink",
-    paper: "bg-paper text-ink border-y border-line",
-    navy: "on-navy bg-navy text-white",
-    "navy-deep": "on-navy bg-navy-deep text-white",
+    soft: "bg-surface-2 text-ink",
+    ink: "on-dark bg-ink text-white",
   } as const;
 
+  // Roomier than the last pass. Air is what makes a page read as clean.
   const sizes = {
-    sm: "py-12 md:py-16",
-    md: "py-16 md:py-20",
-    lg: "py-20 md:py-28",
+    sm: "py-16 md:py-20",
+    md: "py-20 md:py-28",
+    lg: "py-24 md:py-36",
   } as const;
 
   return (
@@ -103,8 +103,7 @@ export function PageHead({
   children?: ReactNode;
 }) {
   return (
-    <section className="on-navy relative overflow-hidden bg-navy text-white">
-      <div className="envelope absolute inset-0" aria-hidden="true" />
+    <section className="on-dark relative overflow-hidden bg-ink text-white">
       <div className="wrap relative py-12 md:py-16">
         <Reveal className="max-w-3xl">
           <p className="label">{label}</p>

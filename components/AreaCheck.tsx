@@ -30,7 +30,7 @@ export function AreaCheck({ tone = "light" }: { tone?: "light" | "dark" }) {
         Do we come to you?
       </h3>
       <p
-        className={`mt-2 text-[0.9375rem] ${dark ? "text-white/70" : "text-slate"}`}
+        className={`mt-2 text-[0.9375rem] ${dark ? "text-white/70" : "text-muted"}`}
       >
         Enter your ZIP code or town and find out in one second.
       </p>
@@ -56,28 +56,28 @@ export function AreaCheck({ tone = "light" }: { tone?: "light" | "dark" }) {
           placeholder={site.serviceAreas[0].zips[0]}
           autoComplete="postal-code"
         />
-        <button type="submit" className="btn btn-action">
+        <button type="submit" className="btn btn-primary">
           Check
         </button>
       </form>
 
       {checked && result.status === "covered" && (
         <div
-          className={`mt-4 rounded-sm border-2 p-4 ${
+          className={`mt-4 rounded-sm border p-4 ${
             dark
               ? "border-white/20 bg-white/10"
-              : "border-verify/25 bg-verify-tint"
+              : "border-accent/25 bg-accent-soft"
           }`}
         >
           <p
-            className={`flex items-center gap-2 font-display font-bold ${
-              dark ? "text-white" : "text-verify"
+            className={`flex items-center gap-2 font-display font-semibold ${
+              dark ? "text-white" : "text-accent"
             }`}
           >
             <Icon name="check" className="size-5" strokeWidth={3} />
             Yes — we collect in {result.town}.
           </p>
-          <Link href="/quote" className="btn btn-action btn-sm mt-3">
+          <Link href="/quote" className="btn btn-primary btn-sm mt-3">
             Get my price
             <Icon name="arrow-right" className="size-4" />
           </Link>
@@ -86,15 +86,15 @@ export function AreaCheck({ tone = "light" }: { tone?: "light" | "dark" }) {
 
       {checked && result.status === "unknown" && (
         <div
-          className={`mt-4 rounded-sm border-2 p-4 ${
-            dark ? "border-white/20 bg-white/10" : "border-line-2 bg-paper"
+          className={`mt-4 rounded-sm border p-4 ${
+            dark ? "border-white/20 bg-white/10" : "border-line-2 bg-surface-2"
           }`}
         >
-          <p className={`font-display font-bold ${dark ? "text-white" : "text-ink"}`}>
+          <p className={`font-display font-semibold ${dark ? "text-white" : "text-ink"}`}>
             That&apos;s off our usual routes.
           </p>
           <p
-            className={`mt-1 text-[0.875rem] ${dark ? "text-white/70" : "text-slate"}`}
+            className={`mt-1 text-[0.875rem] ${dark ? "text-white/70" : "text-muted"}`}
           >
             We still travel up to {site.serviceRadius} for bigger jobs. Give us
             a call and we&apos;ll give you a straight answer.

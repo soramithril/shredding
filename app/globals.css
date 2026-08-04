@@ -3,56 +3,63 @@
 /* ==========================================================================
    DESIGN TOKENS
 
-   Direction: a light, high-contrast, information-dense local-service site.
-   Navy carries the security/trust association the category expects; a single
-   burnt-orange is reserved exclusively for actions, so every orange thing on
-   the page is something you can click. Deliberately NOT dark-mode-with-a-neon-
-   accent — that palette now reads as machine-generated rather than credible.
+   Direction: light, spacious and near-monochrome. Near-black does the heavy
+   lifting, a single deep green appears only where something is verified or
+   worth noticing, and everything else is white, warm off-white and hairlines.
+
+   Two things this deliberately is not:
+   · dark background + neon accent + glass cards + gradient orbs — the current
+     signature of a generated page;
+   · navy + safety-orange + heavy borders + tight radii — the stock contractor
+     template, which reads a decade old.
+
+   Cleanliness here comes from restraint: one accent, few borders, generous
+   radii, lots of air, and type doing the work instead of chrome.
    ========================================================================== */
 @theme {
-  /* Typography — two families, so hierarchy is unmistakable */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif,
+  --font-display: var(--font-instrument), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
 
-  /* Trust */
-  --color-navy: #0c2b4b;
-  --color-navy-deep: #071c33;
-  --color-navy-mid: #133f6b;
-  --color-navy-light: #1d5a94;
-
-  /* Action — orange is only ever used for things you can click */
-  --color-action: #c4470c; /* 4.9:1 with white — passes AA for button text */
-  --color-action-dark: #a53a08;
-  --color-action-bright: #e35a15; /* accents on navy only */
-  --color-action-tint: #fdf0e8;
+  /* Ink */
+  --color-ink: #0e1113;
+  --color-ink-2: #1c2124;
+  --color-muted: #6a7076;
+  --color-muted-2: #9aa0a5;
 
   /* Surfaces */
-  --color-paper: #f6f4f0;
-  --color-paper-2: #ece8e1;
-  --color-ink: #14181c;
-  --color-slate: #55606c;
-  --color-slate-2: #7c8794;
-  --color-line: #ded9d1;
-  --color-line-2: #c8c2b8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7f6f3;
+  --color-surface-3: #efede8;
 
-  /* Signals */
-  --color-verify: #1c7a45;
-  --color-verify-tint: #eaf5ee;
-  --color-star: #f0a030;
+  /* Hairlines — light enough to read as space, not structure */
+  --color-line: #eae7e1;
+  --color-line-2: #dcd8d0;
 
-  /* Radii — small and squarish. Pill-everything is a template tell. */
-  --radius-xs: 3px;
-  --radius-sm: 5px;
-  --radius-md: 7px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
+  /* One accent: verified, secure, recycled */
+  --color-accent: #0b7a5a;
+  --color-accent-deep: #075c43;
+  --color-accent-light: #4cc79b; /* on dark only */
+  --color-accent-soft: #ecf5f1;
 
-  --shadow-card: 0 1px 2px rgb(12 43 75 / 0.06), 0 2px 8px rgb(12 43 75 / 0.05);
-  --shadow-raise: 0 2px 4px rgb(12 43 75 / 0.07),
-    0 12px 28px -10px rgb(12 43 75 / 0.22);
-  --shadow-form: 0 4px 12px rgb(7 28 51 / 0.1), 0 24px 48px -16px rgb(7 28 51 / 0.35);
+  --color-star: #e0a138;
+
+  /* Radii — soft and generous. Tight corners are what made the last pass
+     feel dated; pill-everything is what makes a page feel generated. */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Shadows — barely there. Depth comes from space, not drop shadows. */
+  --shadow-xs: 0 1px 2px rgb(14 17 19 / 0.04);
+  --shadow-sm: 0 1px 3px rgb(14 17 19 / 0.05), 0 6px 16px -8px rgb(14 17 19 / 0.08);
+  --shadow-md: 0 2px 6px rgb(14 17 19 / 0.05),
+    0 18px 40px -18px rgb(14 17 19 / 0.16);
+  --shadow-lift: 0 4px 10px rgb(14 17 19 / 0.05),
+    0 30px 60px -24px rgb(14 17 19 / 0.22);
 }
 
 /* ==========================================================================
@@ -65,14 +72,15 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: #fff;
+    background-color: var(--color-surface);
     color: var(--color-ink);
     font-synthesis-weight: none;
+    letter-spacing: -0.006em;
   }
 
   h1,
@@ -80,9 +88,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
@@ -91,17 +99,17 @@
   }
 
   ::selection {
-    background-color: var(--color-navy);
+    background-color: var(--color-ink);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-action);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 3px;
   }
 
-  .on-navy :focus-visible {
+  .on-dark :focus-visible {
     outline-color: #fff;
   }
 
@@ -119,14 +127,14 @@
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 76rem;
+    max-width: 78rem;
     margin-inline: auto;
-    padding-inline: 1.125rem;
+    padding-inline: 1.25rem;
   }
 
   @media (min-width: 768px) {
     .wrap {
-      padding-inline: 1.75rem;
+      padding-inline: 2rem;
     }
   }
 
@@ -134,77 +142,87 @@
     width: 100%;
     max-width: 46rem;
     margin-inline: auto;
-    padding-inline: 1.125rem;
+    padding-inline: 1.25rem;
   }
 
-  /* ---- Buttons: rectangular, weighty, unmissable ---- */
+  /* ---- Buttons ---------------------------------------------------------
+     Near-black is the primary action. It is the highest-contrast thing that
+     can sit on white, so it needs no colour to be found — which leaves the
+     one accent free to mean "verified" everywhere else. ---- */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border-radius: var(--radius-sm);
-    font-weight: 700;
-    font-size: 1rem;
-    line-height: 1.1;
-    padding: 0.875rem 1.375rem;
+    font-weight: 550;
+    font-size: 0.9375rem;
+    line-height: 1.15;
+    padding: 0.8125rem 1.25rem;
     text-align: center;
     transition:
-      background-color 0.15s ease,
-      border-color 0.15s ease,
-      color 0.15s ease,
-      box-shadow 0.15s ease;
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease,
+      opacity 0.16s ease;
   }
 
-  .btn-action {
-    background-color: var(--color-action);
-    color: #fff;
-    box-shadow: 0 1px 0 rgb(0 0 0 / 0.12);
-  }
-
-  .btn-action:hover {
-    background-color: var(--color-action-dark);
-  }
-
-  .btn-navy {
-    background-color: var(--color-navy);
+  .btn-primary {
+    background-color: var(--color-ink);
     color: #fff;
   }
 
-  .btn-navy:hover {
-    background-color: var(--color-navy-deep);
+  .btn-primary:hover {
+    background-color: #23292d;
+  }
+
+  .btn-accent {
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+
+  .btn-accent:hover {
+    background-color: var(--color-accent-deep);
   }
 
   .btn-outline {
-    background-color: #fff;
-    color: var(--color-navy);
-    border: 2px solid var(--color-line-2);
+    background-color: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line-2);
   }
 
   .btn-outline:hover {
-    border-color: var(--color-navy);
-    background-color: var(--color-paper);
+    border-color: var(--color-ink);
   }
 
   .btn-outline-light {
     background-color: transparent;
     color: #fff;
-    border: 2px solid rgb(255 255 255 / 0.35);
+    border: 1px solid rgb(255 255 255 / 0.28);
   }
 
   .btn-outline-light:hover {
-    border-color: #fff;
-    background-color: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.65);
+  }
+
+  .btn-light {
+    background-color: #fff;
+    color: var(--color-ink);
+  }
+
+  .btn-light:hover {
+    background-color: var(--color-surface-3);
   }
 
   .btn-lg {
-    padding: 1.0625rem 1.75rem;
-    font-size: 1.0625rem;
+    padding: 1rem 1.625rem;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
   }
 
   .btn-sm {
-    padding: 0.625rem 1rem;
-    font-size: 0.9375rem;
+    padding: 0.5625rem 0.9375rem;
+    font-size: 0.875rem;
   }
 
   .btn-block {
@@ -212,43 +230,26 @@
   }
 
   .btn:disabled {
-    background-color: var(--color-line);
-    color: var(--color-slate);
-    border-color: var(--color-line);
-    box-shadow: none;
+    background-color: var(--color-surface-3);
+    color: var(--color-muted-2);
+    border-color: transparent;
     cursor: not-allowed;
   }
 
-  /* ---- Section label: a coloured rule + sentence case.
-         Not the tiny uppercase letterspaced chip that every generated site
-         puts above its headline. ---- */
+  /* ---- Section label: small, accent-coloured, sentence case.
+         No uppercase micro-chip floating over a giant headline. ---- */
   .label {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-family: var(--font-display);
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-action);
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    color: var(--color-accent);
   }
 
-  .label::before {
-    content: "";
-    width: 1.75rem;
-    height: 3px;
-    background-color: var(--color-action);
-    flex-shrink: 0;
+  .on-dark .label {
+    color: var(--color-accent-light);
   }
 
-  .on-navy .label {
-    color: var(--color-action-bright);
-  }
-
-  .on-navy .label::before {
-    background-color: var(--color-action-bright);
-  }
-
-  /* ---- Cards ---- */
+  /* ---- Cards: hairline, soft corners, no shadow until hovered ---- */
   .card {
     background-color: #fff;
     color: var(--color-ink);
@@ -258,80 +259,50 @@
 
   .card-raise {
     transition:
-      box-shadow 0.2s ease,
-      border-color 0.2s ease;
+      box-shadow 0.22s ease,
+      border-color 0.22s ease,
+      transform 0.22s ease;
   }
 
   .card-raise:hover {
     border-color: var(--color-line-2);
-    box-shadow: var(--shadow-raise);
-  }
-
-  /* ---- Security-envelope crosshatch.
-         The pattern printed inside a confidential envelope — on-theme, and
-         nothing like the blurred gradient orbs it replaces. ---- */
-  .envelope {
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgb(255 255 255 / 0.05) 0 1px,
-        transparent 1px 9px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgb(255 255 255 / 0.05) 0 1px,
-        transparent 1px 9px
-      );
-  }
-
-  .envelope-ink {
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgb(12 43 75 / 0.055) 0 1px,
-        transparent 1px 9px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgb(12 43 75 / 0.055) 0 1px,
-        transparent 1px 9px
-      );
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
   }
 
   /* ---- Form controls ---- */
   .field {
     width: 100%;
     background-color: #fff;
-    border: 2px solid var(--color-line-2);
+    border: 1px solid var(--color-line-2);
     border-radius: var(--radius-sm);
-    padding: 0.8125rem 0.875rem;
+    padding: 0.8125rem 0.9375rem;
     font-size: 1rem;
     color: var(--color-ink);
     transition:
-      border-color 0.14s ease,
-      box-shadow 0.14s ease;
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
   }
 
   .field::placeholder {
-    color: var(--color-slate-2);
+    color: var(--color-muted-2);
   }
 
   .field:focus {
     outline: none;
-    border-color: var(--color-navy);
-    box-shadow: 0 0 0 3px rgb(29 90 148 / 0.18);
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgb(14 17 19 / 0.07);
   }
 
   .field-label {
     display: block;
-    font-family: var(--font-display);
     font-size: 0.875rem;
-    font-weight: 700;
-    margin-bottom: 0.375rem;
+    font-weight: 550;
+    margin-bottom: 0.4375rem;
     color: var(--color-ink);
   }
 
-  /* Big tappable choice used by the quote steps. */
+  /* Tappable choice used by the quote steps. */
   .choice {
     display: flex;
     align-items: center;
@@ -340,42 +311,42 @@
     text-align: left;
     background-color: #fff;
     color: var(--color-ink);
-    border: 2px solid var(--color-line);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-sm);
-    padding: 0.75rem 0.875rem;
+    padding: 0.8125rem 0.9375rem;
     transition:
-      border-color 0.14s ease,
-      background-color 0.14s ease;
+      border-color 0.16s ease,
+      background-color 0.16s ease;
   }
 
   .choice:hover {
-    border-color: var(--color-navy-light);
-    background-color: #fafbfc;
+    border-color: var(--color-line-2);
+    background-color: var(--color-surface-2);
   }
 
   .choice[aria-pressed="true"] {
-    border-color: var(--color-navy);
-    background-color: #f2f7fb;
+    border-color: var(--color-ink);
+    background-color: var(--color-surface-2);
   }
 
   /* ---- Long-form text ---- */
   .prose-legal {
-    color: var(--color-slate);
+    color: var(--color-muted);
     font-size: 1.0625rem;
-    line-height: 1.7;
+    line-height: 1.75;
   }
 
   .prose-legal h2 {
     color: var(--color-ink);
     font-size: 1.375rem;
-    margin-top: 2.75rem;
+    margin-top: 3rem;
     margin-bottom: 0.75rem;
   }
 
   .prose-legal h3 {
     color: var(--color-ink);
     font-size: 1.0625rem;
-    margin-top: 1.75rem;
+    margin-top: 1.875rem;
     margin-bottom: 0.5rem;
   }
 
@@ -400,38 +371,37 @@
     content: "";
     position: absolute;
     left: 0.1875rem;
-    top: 0.6875rem;
-    width: 0.4375rem;
-    height: 0.4375rem;
-    background-color: var(--color-action);
+    top: 0.75rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background-color: var(--color-accent);
   }
 
   .prose-legal a {
-    color: var(--color-navy-light);
-    font-weight: 600;
+    color: var(--color-ink);
+    font-weight: 550;
     text-decoration: underline;
     text-underline-offset: 3px;
+    text-decoration-color: var(--color-line-2);
   }
 
   .prose-legal strong {
     color: var(--color-ink);
-    font-weight: 700;
+    font-weight: 600;
   }
 }
 
 /* ==========================================================================
-   MOTION
-   Restrained: a short fade only, and only once. No sliding, no staggered
-   choreography — content that moves while you're trying to read a price is
-   an obstacle, not a delight.
+   MOTION — one short fade, once.
    ========================================================================== */
 @layer utilities {
   .fade-up {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
     transition:
-      opacity 0.45s ease-out,
-      transform 0.45s ease-out;
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
     transition-delay: var(--fade-delay, 0ms);
   }
 
@@ -445,7 +415,6 @@
     transform: none;
   }
 
-  /* Tabular figures keep prices from jittering as they update. */
   .tnum {
     font-variant-numeric: tabular-nums;
   }

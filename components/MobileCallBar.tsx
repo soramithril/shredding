@@ -16,7 +16,7 @@ export function MobileCallBar() {
       <div className="flex items-stretch gap-2 px-3 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
         <a
           href={telHref}
-          className="btn btn-action flex-[1.4]"
+          className="btn btn-primary flex-[1.4]"
           aria-label={`Call ${site.name} on ${site.phone}`}
         >
           <Icon name="phone" className="size-5" />

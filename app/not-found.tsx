@@ -4,16 +4,16 @@ import { site, telHref } from "@/config/site";
 
 export default function NotFound() {
   return (
-    <section className="on-navy relative flex min-h-[70vh] items-center overflow-hidden bg-ink text-paper">
+    <section className="on-dark relative flex min-h-[70vh] items-center overflow-hidden bg-ink text-paper">
       <div
-        className="envelope pointer-events-none absolute inset-0"
+        className=" pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
       <div className="wrap relative py-20 text-center">
         <p className="eyebrow justify-center">Error 404</p>
         <h1 className="mx-auto mt-6 max-w-2xl text-[clamp(2.25rem,1.3rem+3.2vw,3.5rem)] leading-[1.03]">
           This page has been{" "}
-          <span className="text-action-bright">securely destroyed</span>.
+          <span className="text-accent-light">securely destroyed</span>.
         </h1>
         <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-paper/70">
           At least, that&apos;s our story. Whatever you were looking for
@@ -21,7 +21,7 @@ export default function NotFound() {
         </p>
 
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/" className="btn btn-action btn-lg">
+          <Link href="/" className="btn btn-primary btn-lg">
             Back to home
           </Link>
           <Link href="/quote" className="btn btn-outline-light btn-lg">

@@ -51,20 +51,20 @@ export function trustBadges(): Badge[] {
 export function TrustRow({ tone = "light" }: { tone?: "light" | "dark" }) {
   const badges = trustBadges().slice(0, 4);
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2">
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
       {badges.map((b) => (
         <li
           key={b.label}
-          className={`flex items-center gap-1.5 text-[0.8125rem] font-semibold ${
-            tone === "dark" ? "text-white/75" : "text-slate"
+          className={`flex items-center gap-2 text-[0.875rem] ${
+            tone === "dark" ? "text-white/70" : "text-muted"
           }`}
         >
           <Icon
             name="check"
-            className={`size-4 shrink-0 ${
-              tone === "dark" ? "text-action-bright" : "text-verify"
+            className={`size-3.5 shrink-0 ${
+              tone === "dark" ? "text-accent-light" : "text-accent"
             }`}
-            strokeWidth={3}
+            strokeWidth={2.5}
           />
           {b.label}
         </li>
@@ -97,26 +97,20 @@ export function TrustStrip() {
   ];
 
   return (
-    <section className="border-b border-line bg-paper">
-      <div className="wrap py-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:flex lg:flex-wrap">
+    <section className="border-y border-line bg-white">
+      <div className="wrap py-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:flex lg:flex-wrap">
             {promises.map((b) => (
               <li key={b.label} className="flex items-center gap-2.5">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-sm bg-white text-action ring-1 ring-line">
-                  <Icon name={b.icon} className="size-[1.125rem]" />
-                </span>
-                <span className="font-display text-[0.875rem] font-bold text-ink">
-                  {b.label}
-                </span>
+                <Icon name={b.icon} className="size-[1.125rem] shrink-0 text-accent" />
+                <span className="text-[0.9375rem] text-ink">{b.label}</span>
               </li>
             ))}
           </ul>
 
           {line && (
-            <p className="shrink-0 text-[0.875rem] font-semibold text-slate">
-              {line}
-            </p>
+            <p className="shrink-0 text-[0.875rem] text-muted-2">{line}</p>
           )}
         </div>
       </div>
@@ -162,7 +156,7 @@ export function ReviewSummary({ tone = "light" }: { tone?: "light" | "dark" }) {
       </span>
       <span
         className={`text-[0.9375rem] ${
-          tone === "dark" ? "text-white/70" : "text-slate"
+          tone === "dark" ? "text-white/70" : "text-muted"
         }`}
       >
         from {count} Google reviews
@@ -185,12 +179,10 @@ export function Guarantee({ className = "" }: { className?: string }) {
   if (!text) return null;
   return (
     <p
-      className={`inline-flex items-start gap-2.5 rounded-sm border-2 border-action/20 bg-action-tint px-4 py-3 ${className}`}
+      className={`inline-flex items-start gap-2.5 rounded-md bg-accent-soft px-4 py-3 ${className}`}
     >
-      <Icon name="shield" className="mt-0.5 size-5 shrink-0 text-action" />
-      <span className="font-display text-[0.9375rem] font-bold text-ink">
-        {text}
-      </span>
+      <Icon name="shield" className="mt-0.5 size-5 shrink-0 text-accent" />
+      <span className="text-[0.9375rem] font-medium text-ink">{text}</span>
     </p>
   );
 }

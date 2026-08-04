@@ -18,8 +18,7 @@ export function CTABand({
   lede?: string;
 }) {
   return (
-    <section className="on-navy relative overflow-hidden bg-navy-deep py-14 text-white md:py-20">
-      <div className="envelope absolute inset-0" aria-hidden="true" />
+    <section className="on-dark relative overflow-hidden bg-ink py-14 text-white md:py-20">
       <div className="wrap relative">
         <Reveal>
           <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -37,7 +36,7 @@ export function CTABand({
             </div>
 
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:shrink-0">
-              <a href={telHref} className="btn btn-action btn-lg">
+              <a href={telHref} className="btn btn-primary btn-lg">
                 <Icon name="phone" className="size-5" />
                 {site.phone}
               </a>

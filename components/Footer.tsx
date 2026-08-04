@@ -16,14 +16,14 @@ export function Footer() {
   const line = credentialLine();
 
   return (
-    <footer className="on-navy bg-navy-deep text-white">
+    <footer className="on-dark bg-ink text-white">
       {/* Last chance to call. */}
       <div className="border-b border-white/10">
         <div className="wrap flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-display text-xl font-bold">
+          <p className="font-display text-xl font-semibold">
             Still deciding? Call and ask us anything.
           </p>
-          <a href={telHref} className="btn btn-action shrink-0">
+          <a href={telHref} className="btn btn-primary shrink-0">
             <Icon name="phone" className="size-5" />
             {site.phone}
           </a>
@@ -40,7 +40,7 @@ export function Footer() {
             <div className="mt-5 flex flex-col gap-2.5 text-[0.9375rem]">
               <a
                 href={telHref}
-                className="inline-flex w-fit items-center gap-2.5 font-display text-lg font-bold hover:text-action-bright"
+                className="inline-flex w-fit items-center gap-2.5 font-display text-lg font-semibold hover:text-accent-light"
               >
                 <Icon name="phone" className="size-4" />
                 {site.phone}
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-display text-[0.9375rem] font-bold text-action-bright">
+            <h2 className="font-display text-[0.9375rem] font-semibold text-accent-light">
               Services
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -92,7 +92,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-display text-[0.9375rem] font-bold text-action-bright">
+            <h2 className="font-display text-[0.9375rem] font-semibold text-accent-light">
               Company
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -117,7 +117,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-display text-[0.9375rem] font-bold text-action-bright">
+            <h2 className="font-display text-[0.9375rem] font-semibold text-accent-light">
               Where we collect
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/65">

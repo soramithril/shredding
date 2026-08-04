@@ -37,8 +37,7 @@ const reassurance = [
 export default function QuotePage() {
   return (
     <>
-      <section className="on-navy relative overflow-hidden bg-navy text-white">
-        <div className="envelope absolute inset-0" aria-hidden="true" />
+      <section className="on-dark relative overflow-hidden bg-ink text-white">
 
         <div className="wrap relative py-10 md:py-14">
           <div className="grid gap-10 lg:grid-cols-[1fr_27rem] lg:gap-14">
@@ -63,7 +62,7 @@ export default function QuotePage() {
               </p>
 
               <div className="mt-7">
-                <a href={telHref} className="btn btn-action btn-lg">
+                <a href={telHref} className="btn btn-primary btn-lg">
                   <Icon name="phone" className="size-5" />
                   Or just call {site.phone}
                 </a>
@@ -72,10 +71,10 @@ export default function QuotePage() {
               <ul className="mt-9 grid gap-5 sm:grid-cols-3 lg:max-w-2xl">
                 {reassurance.map((item) => (
                   <li key={item.title}>
-                    <span className="inline-flex size-9 items-center justify-center rounded-sm bg-white/10 text-action-bright">
+                    <span className="inline-flex size-9 items-center justify-center rounded-sm bg-white/10 text-accent-light">
                       <Icon name={item.icon} className="size-5" />
                     </span>
-                    <h2 className="mt-3 font-display text-[0.9375rem] font-bold">
+                    <h2 className="mt-3 font-display text-[0.9375rem] font-semibold">
                       {item.title}
                     </h2>
                     <p className="mt-1 text-[0.875rem] leading-relaxed text-white/65">

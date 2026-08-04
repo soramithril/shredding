@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Archivo } from "next/font/google";
+import { Inter, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
 import { Header } from "@/components/Header";
@@ -14,13 +14,13 @@ const inter = Inter({
   display: "swap",
 });
 
-// Archivo: a sturdy, slightly condensed grotesque. Reads like signage on a
-// van rather than a startup landing page — and pairing it with Inter gives the
-// site two clearly distinct voices, which a single-font page never has.
-const display = Archivo({
-  variable: "--font-archivo",
+// Instrument Sans for headings: contemporary, slightly geometric, and light
+// enough at 600 that big type reads calm rather than shouty. Paired with Inter
+// for body so the page has two distinct voices instead of one.
+const display = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0c2b4b",
+  themeColor: "#0e1113",
   colorScheme: "light",
 };
 

@@ -44,7 +44,7 @@ export default function FaqPage() {
                     maxWidth="max-w-sm"
                   />
                   <div className="mt-8 flex flex-col gap-3">
-                    <a href={telHref} className="btn btn-navy">
+                    <a href={telHref} className="btn btn-accent">
                       <Icon name="phone" className="size-4" />
                       {site.phone}
                     </a>
@@ -53,7 +53,7 @@ export default function FaqPage() {
                       Email us
                     </a>
                   </div>
-                  <p className="mt-6 text-sm leading-relaxed text-slate">
+                  <p className="mt-6 text-sm leading-relaxed text-muted">
                     We answer every message within{" "}
                     {site.promises.responseTime} in business hours.
                   </p>
@@ -67,7 +67,7 @@ export default function FaqPage() {
       </Section>
 
       {/* Cross-links */}
-      <Section tone="paper" size="sm">
+      <Section tone="soft" size="sm">
         <div className="wrap">
           <div className="grid gap-5 md:grid-cols-3">
             {[
@@ -92,11 +92,11 @@ export default function FaqPage() {
             ].map((card, i) => (
               <Reveal key={card.href} delay={i * 70}>
                 <Link href={card.href} className="card card-raise group block p-7">
-                  <span className="inline-flex size-10 items-center justify-center rounded-md bg-paper text-navy transition-colors group-hover:bg-action group-hover:text-ink">
+                  <span className="inline-flex size-10 items-center justify-center rounded-md bg-surface-2 text-ink transition-colors group-hover:bg-accent group-hover:text-ink">
                     <Icon name={card.icon} className="size-5" />
                   </span>
                   <h3 className="mt-5 text-lg">{card.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate">
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
                     {card.body}
                   </p>
                 </Link>

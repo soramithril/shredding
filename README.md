@@ -156,17 +156,21 @@ public/photos/        ← drop your photos here
 
 ## Design notes
 
-- **Palette**: navy `#0c2b4b` for trust, one burnt orange `#c4470c` used
-  *exclusively* for things you can click, warm off-white surfaces. Every orange
-  element on the page is an action.
-- **Type**: Archivo for headings (sturdy, signage-like), Inter for body.
-- **Texture**: the crosshatch on navy panels is the pattern printed inside a
-  confidential envelope.
-- **Radii are small and squarish**, buttons are rectangles. Pill-everything,
-  dark-mode-with-a-neon-accent, floating glass cards and blurred gradient orbs
-  are the current signature of machine-generated sites; none of them appear here.
-- **Motion**: one 0.45s fade, once. Disabled entirely under
-  `prefers-reduced-motion`, and content is visible without JavaScript.
+- **Palette**: near-monochrome. Near-black `#0e1113` carries the primary action
+  (the highest-contrast thing that can sit on white, so it needs no colour to
+  be found), white and warm off-white `#f7f6f3` carry the surfaces, and a
+  single deep green `#0b7a5a` appears only where something is verified, secure
+  or recycled. That leaves colour meaning something on every use.
+- **Type**: Instrument Sans for headings at 600 — light enough that large type
+  reads calm rather than shouty — with Inter for body.
+- **Space over chrome**: hairline borders instead of heavy ones, generous
+  radii, roomy sections. The estimator card is the only element on the page
+  with a real shadow, which is what pulls the eye to it without colour.
+- **Two aesthetics deliberately avoided**: dark background + neon accent +
+  glass cards + gradient orbs, which now reads as machine-generated; and
+  navy + safety-orange + tight radii + heavy borders, which reads a decade old.
+- **Motion**: one 0.5s fade, once. Disabled under `prefers-reduced-motion`,
+  and all content is visible without JavaScript.
 - **Accessibility**: skip link, visible focus rings, keyboard-operable menu and
   accordions, labelled fields with unique ids per form instance.
 

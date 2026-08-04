@@ -34,12 +34,12 @@ export default function ContactPage() {
                     <h2 className="label">Phone</h2>
                     <a
                       href={telHref}
-                      className="mt-3 flex items-center gap-3 font-display text-2xl font-bold tracking-tight text-ink transition-colors hover:text-navy"
+                      className="mt-3 flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-ink transition-colors hover:text-ink"
                     >
-                      <Icon name="phone" className="size-5 text-action" />
+                      <Icon name="phone" className="size-5 text-accent" />
                       {site.phone}
                     </a>
-                    <p className="mt-2 text-sm text-slate">
+                    <p className="mt-2 text-sm text-muted">
                       Fastest way to get a same-week slot.
                     </p>
                   </div>
@@ -48,12 +48,12 @@ export default function ContactPage() {
                     <h2 className="label">Email</h2>
                     <a
                       href={mailHref}
-                      className="mt-3 flex items-center gap-3 text-lg font-semibold break-all text-ink transition-colors hover:text-navy"
+                      className="mt-3 flex items-center gap-3 text-lg font-semibold break-all text-ink transition-colors hover:text-ink"
                     >
-                      <Icon name="mail" className="size-5 shrink-0 text-action" />
+                      <Icon name="mail" className="size-5 shrink-0 text-accent" />
                       {site.email}
                     </a>
-                    <p className="mt-2 text-sm text-slate">
+                    <p className="mt-2 text-sm text-muted">
                       Attach a photo of the pile and we&apos;ll quote from it.
                     </p>
                   </div>
@@ -66,7 +66,7 @@ export default function ContactPage() {
                           key={h.days}
                           className="flex items-baseline justify-between gap-6 border-b border-line pb-2.5 text-[0.9375rem] last:border-0"
                         >
-                          <dt className="text-slate">{h.days}</dt>
+                          <dt className="text-muted">{h.days}</dt>
                           <dd className="font-medium text-ink">{h.time}</dd>
                         </div>
                       ))}
@@ -75,10 +75,10 @@ export default function ContactPage() {
 
                   <div>
                     <h2 className="label">Where we work</h2>
-                    <p className="mt-3 flex items-start gap-3 text-[0.9375rem] leading-relaxed text-slate">
+                    <p className="mt-3 flex items-start gap-3 text-[0.9375rem] leading-relaxed text-muted">
                       <Icon
                         name="map-pin"
-                        className="mt-0.5 size-5 shrink-0 text-action"
+                        className="mt-0.5 size-5 shrink-0 text-accent"
                       />
                       <span>
                         Collections across {site.serviceRegion}, and up to{" "}

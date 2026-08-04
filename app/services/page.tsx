@@ -28,7 +28,7 @@ export default function ServicesPage() {
         lede="Six services, one standard: locked from collection to destruction, certified in writing, recycled afterwards."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href="/quote" className="btn btn-action btn-lg">
+          <Link href="/quote" className="btn btn-primary btn-lg">
             Get a free quote
             <Icon name="arrow-right" className="size-4" />
           </Link>
@@ -40,7 +40,7 @@ export default function ServicesPage() {
       </PageHead>
 
       {/* Quick jump navigation */}
-      <div className="border-b border-line bg-paper">
+      <div className="border-b border-line bg-surface-2">
         <div className="wrap">
           <nav
             className="flex gap-2 overflow-x-auto py-4 lg:flex-wrap lg:overflow-visible"
@@ -66,7 +66,7 @@ export default function ServicesPage() {
           <Section
             key={service.slug}
             id={service.slug}
-            tone={flipped ? "paper" : "white"}
+            tone={flipped ? "soft" : "white"}
             size="md"
           >
             <div className="wrap">
@@ -77,7 +77,7 @@ export default function ServicesPage() {
               >
                 <Reveal>
                   <div>
-                    <span className="inline-flex size-12 items-center justify-center rounded-md bg-navy text-action-bright">
+                    <span className="inline-flex size-12 items-center justify-center rounded-md bg-ink text-accent-light">
                       <Icon name={service.icon} className="size-6" />
                     </span>
                   </div>
@@ -87,18 +87,18 @@ export default function ServicesPage() {
                   <h2 className="mt-3 text-[clamp(1.75rem,1.2rem+1.9vw,2.5rem)] leading-[1.08]">
                     {service.title}
                   </h2>
-                  <p className="mt-5 text-[1.0625rem] leading-relaxed text-slate">
+                  <p className="mt-5 text-[1.0625rem] leading-relaxed text-muted">
                     {service.description}
                   </p>
 
                   <p className="mt-7 text-sm">
                     <span className="font-semibold text-ink">Best for: </span>
-                    <span className="text-slate">{service.bestFor}</span>
+                    <span className="text-muted">{service.bestFor}</span>
                   </p>
 
                   <Link
                     href={`/quote?service=${service.slug}`}
-                    className="btn btn-navy mt-8"
+                    className="btn btn-accent mt-8"
                   >
                     Quote this service
                     <Icon name="arrow-right" className="size-4" />
@@ -110,16 +110,16 @@ export default function ServicesPage() {
                     className={`rounded-lg p-8 md:p-9 ${
                       flipped
                         ? "border border-line bg-white"
-                        : "bg-paper"
+                        : "bg-surface-2"
                     }`}
                   >
-                    <h3 className="font-display text-[0.75rem] font-bold tracking-[0.14em] text-slate uppercase">
+                    <h3 className="font-display text-[0.75rem] font-semibold tracking-[0.14em] text-muted uppercase">
                       What&apos;s included
                     </h3>
                     <ul className="mt-6 space-y-4">
                       {service.bullets.map((bullet) => (
                         <li key={bullet} className="flex gap-3.5">
-                          <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-action text-ink">
+                          <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
                             <Icon
                               name="check"
                               className="size-3"
@@ -141,7 +141,7 @@ export default function ServicesPage() {
       })}
 
       {/* Not on the list */}
-      <Section tone="navy" size="sm">
+      <Section tone="ink" size="sm">
         <div className="wrap relative">
           <Heading
             label="Something else?"
@@ -152,7 +152,7 @@ export default function ServicesPage() {
           />
           <Reveal delay={140}>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/contact" className="btn btn-action">
+              <Link href="/contact" className="btn btn-primary">
                 Ask a question
               </Link>
               <a href={telHref} className="btn btn-outline-light">

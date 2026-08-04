@@ -47,42 +47,24 @@ export default function HomePage() {
       <JsonLd data={faqSchema()} />
 
       {/* ══════════════════ HERO ══════════════════
-          Left: the offer, with the price and the phone number in it.
-          Right: the three-step estimator — the form IS the hero image. */}
-      <section className="on-navy relative overflow-hidden bg-navy text-white">
-        {hasPhoto("hero") ? (
-          <>
-            <Photo
-              name="hero"
-              alt={`${site.name} collecting documents for shredding in ${site.serviceCity}`}
-              className="absolute inset-0 size-full object-cover"
-              sizes="100vw"
-              priority
-            />
-            <div
-              className="absolute inset-0 bg-navy/88"
-              aria-hidden="true"
-            />
-          </>
-        ) : (
-          <div className="envelope absolute inset-0" aria-hidden="true" />
-        )}
-
+          Light and open. The estimator is the only object on the page with a
+          shadow, which is what pulls the eye to it without any colour. */}
+      <section className="relative overflow-hidden bg-surface-2">
         <div className="wrap relative">
-          <div className="grid items-start gap-10 py-10 md:py-14 lg:grid-cols-[1fr_27rem] lg:gap-14 lg:py-16">
+          <div className="grid items-start gap-12 py-12 md:py-16 lg:grid-cols-[1fr_26rem] lg:gap-16 lg:py-20">
             <div>
-              <ReviewSummary tone="dark" />
+              <ReviewSummary />
 
-              <h1 className="mt-4 text-[clamp(1.875rem,1.3rem+2.4vw,3.125rem)]">
+              <h1 className="mt-4 text-[clamp(2.125rem,1.4rem+2.6vw,3.375rem)]">
                 Document shredding in {site.serviceCity}, picked up from your
                 door.
               </h1>
 
-              <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-white/80 md:text-lg">
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
                 {site.showPrices ? (
                   <>
                     From{" "}
-                    <strong className="font-display text-white">
+                    <strong className="font-medium text-ink">
                       {price(p.residential.from)}
                     </strong>{" "}
                     for {p.residential.includes}. We collect it, shred it at
@@ -98,30 +80,30 @@ export default function HomePage() {
                 )}
               </p>
 
-              {/* Calling converts 10–12x better than a form, so it gets equal
-                  billing with the estimator rather than being a footnote. */}
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href={telHref} className="btn btn-action btn-lg">
-                  <Icon name="phone" className="size-5" />
+              {/* Calling converts 10–12x better than a form fill, so it gets
+                  the solid button rather than a link. */}
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a href={telHref} className="btn btn-primary btn-lg">
+                  <Icon name="phone" className="size-[1.125rem]" />
                   Call {site.phone}
                 </a>
-                <span className="text-[0.9375rem] text-white/60">
-                  or get an instant price →
+                <span className="text-[0.9375rem] text-muted">
+                  or get a price in 30 seconds →
                 </span>
               </div>
 
-              <div className="mt-8 border-t border-white/15 pt-6">
-                <TrustRow tone="dark" />
+              <div className="mt-10">
+                <TrustRow />
               </div>
 
-              {site.promises.guarantee && (
-                <p className="mt-6 flex items-start gap-2.5 text-[0.9375rem] font-semibold text-white/85">
-                  <Icon
-                    name="shield"
-                    className="mt-0.5 size-5 shrink-0 text-action-bright"
-                  />
-                  {site.promises.guarantee}
-                </p>
+              {hasPhoto("hero") && (
+                <Photo
+                  name="hero"
+                  alt={`${site.name} collecting documents for shredding in ${site.serviceCity}`}
+                  className="mt-10 w-full rounded-lg object-cover"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  priority
+                />
               )}
             </div>
 
@@ -159,19 +141,19 @@ export default function HomePage() {
               ).map(([label, plan, icon], i) => (
                 <Reveal key={label} delay={i * 50}>
                   <div className="card card-raise flex h-full flex-col p-6">
-                    <span className="inline-flex size-9 items-center justify-center rounded-sm bg-paper text-navy">
+                    <span className="inline-flex size-9 items-center justify-center rounded-sm bg-surface-2 text-ink">
                       <Icon name={icon} className="size-5" />
                     </span>
-                    <h3 className="mt-4 font-display text-[1.0625rem] font-bold">
+                    <h3 className="mt-4 text-[1.0625rem] font-medium">
                       {label}
                     </h3>
-                    <p className="tnum mt-3 font-display text-4xl font-extrabold text-ink">
-                      <span className="align-middle text-sm font-bold text-slate">
+                    <p className="tnum mt-3 font-display text-[2.125rem] font-semibold text-ink">
+                      <span className="align-middle text-sm font-normal text-muted">
                         from{" "}
                       </span>
                       {price(plan.from)}
                     </p>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
                       {plan.unit} · {plan.includes}
                       {plan.extra !== null && (
                         <>
@@ -186,8 +168,8 @@ export default function HomePage() {
             </div>
 
             <Reveal delay={120}>
-              <div className="mt-8 flex flex-col items-start gap-4 rounded-md border border-line bg-paper p-6 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[0.9375rem] text-slate">
+              <div className="mt-8 flex flex-col items-start gap-4 rounded-md border border-line bg-surface-2 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[0.9375rem] text-muted">
                   Prices exclude tax. Every quote is fixed in writing before we
                   book — and we will tell you on the spot if a job turns out
                   bigger than described.
@@ -203,7 +185,7 @@ export default function HomePage() {
       )}
 
       {/* ══════════════════ HOW IT WORKS ══════════════════ */}
-      <Section tone="paper" size="md" id="how-it-works">
+      <Section tone="soft" size="md" id="how-it-works">
         <div className="wrap">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
             <div>
@@ -215,7 +197,7 @@ export default function HomePage() {
               />
               <Reveal delay={100}>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <a href={telHref} className="btn btn-action">
+                  <a href={telHref} className="btn btn-primary">
                     <Icon name="phone" className="size-5" />
                     {site.phone}
                   </a>
@@ -241,12 +223,12 @@ export default function HomePage() {
               {steps.map((step, i) => (
                 <Reveal as="li" key={step.number} delay={i * 70}>
                   <div className="card flex gap-5 p-6">
-                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm bg-navy font-display text-xl font-extrabold text-white">
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm bg-ink font-display text-xl font-semibold text-white">
                       {step.number}
                     </span>
                     <div>
                       <h3 className="text-xl">{step.title}</h3>
-                      <p className="mt-2 leading-relaxed text-slate">
+                      <p className="mt-2 leading-relaxed text-muted">
                         {step.body}
                       </p>
                     </div>
@@ -290,20 +272,20 @@ export default function HomePage() {
                   className="card card-raise group flex h-full flex-col p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="inline-flex size-10 items-center justify-center rounded-sm bg-paper text-navy">
+                    <span className="inline-flex size-10 items-center justify-center rounded-sm bg-surface-2 text-ink">
                       <Icon name={service.icon} className="size-5" />
                     </span>
                     {service.priceFrom && (
-                      <span className="rounded-xs bg-action-tint px-2 py-1 font-display text-[0.8125rem] font-bold text-action">
+                      <span className="rounded-xs bg-accent-soft px-2 py-1 font-display text-[0.8125rem] font-semibold text-accent">
                         from {service.priceFrom}
                       </span>
                     )}
                   </div>
                   <h3 className="mt-4 text-lg">{service.title}</h3>
-                  <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-slate">
+                  <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-muted">
                     {service.short}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-display text-[0.9375rem] font-bold text-navy-light">
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-display text-[0.9375rem] font-semibold text-accent">
                     What&apos;s included
                     <Icon
                       name="arrow-right"
@@ -320,8 +302,7 @@ export default function HomePage() {
       {/* ══════════════════ LOCAL VS CHAIN ══════════════════
           The strongest positioning available to an independent operator, and
           the one the best-reviewed local shredders lead with. */}
-      <Section tone="navy" size="md">
-        <div className="envelope absolute inset-0" aria-hidden="true" />
+      <Section tone="ink" size="md">
         <div className="wrap relative">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
             <Heading
@@ -336,7 +317,7 @@ export default function HomePage() {
                 {localAdvantage.map((row) => (
                   <li
                     key={row.us}
-                    className="grid gap-3 bg-navy p-5 sm:grid-cols-2 sm:gap-6"
+                    className="grid gap-3 bg-ink p-5 sm:grid-cols-2 sm:gap-6"
                   >
                     <p className="flex items-start gap-2.5 text-[0.9375rem] text-white/45 line-through decoration-white/30">
                       <Icon
@@ -348,7 +329,7 @@ export default function HomePage() {
                     <p className="flex items-start gap-2.5 text-[0.9375rem] font-semibold text-white">
                       <Icon
                         name="check"
-                        className="mt-0.5 size-4 shrink-0 text-action-bright"
+                        className="mt-0.5 size-4 shrink-0 text-accent-light"
                         strokeWidth={3}
                       />
                       <span>{row.us}</span>
@@ -373,18 +354,14 @@ export default function HomePage() {
           <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             {differentiators.map((item, i) => (
               <Reveal key={item.title} delay={Math.min(i, 5) * 50}>
-                <div className="flex gap-4">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-sm bg-navy text-white">
-                    <Icon name={item.icon} className="size-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-[1.0625rem] font-bold">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-slate">
-                      {item.body}
-                    </p>
-                  </div>
+                <div>
+                  <Icon name={item.icon} className="size-6 text-accent" />
+                  <h3 className="mt-4 font-display text-[1.0625rem] font-semibold">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
+                    {item.body}
+                  </p>
                 </div>
               </Reveal>
             ))}
@@ -394,7 +371,7 @@ export default function HomePage() {
       </Section>
 
       {/* ══════════════════ AREA CHECK ══════════════════ */}
-      <Section tone="paper" size="sm">
+      <Section tone="soft" size="sm">
         <div className="wrap">
           <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             <div>
@@ -411,7 +388,7 @@ export default function HomePage() {
                       key={a.town}
                       className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-ink"
                     >
-                      <Icon name="map-pin" className="size-4 text-action" />
+                      <Icon name="map-pin" className="size-4 text-accent" />
                       {a.town}
                     </li>
                   ))}
@@ -437,7 +414,7 @@ export default function HomePage() {
               />
               <Reveal delay={100}>
                 <div className="mt-6 flex flex-col gap-3">
-                  <a href={telHref} className="btn btn-action">
+                  <a href={telHref} className="btn btn-primary">
                     <Icon name="phone" className="size-5" />
                     {site.phone}
                   </a>
@@ -453,8 +430,7 @@ export default function HomePage() {
       </Section>
 
       {/* ══════════════════ CLOSE ══════════════════ */}
-      <Section tone="navy-deep" size="md">
-        <div className="envelope absolute inset-0" aria-hidden="true" />
+      <Section tone="ink" size="md">
         <div className="wrap relative">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_26rem] lg:gap-16">
             <div>
@@ -466,7 +442,7 @@ export default function HomePage() {
                 price within {site.promises.responseTime}. Or just call —
                 it&apos;s faster, and you&apos;ll get a straight answer.
               </p>
-              <a href={telHref} className="btn btn-action btn-lg mt-7">
+              <a href={telHref} className="btn btn-primary btn-lg mt-7">
                 <Icon name="phone" className="size-5" />
                 Call {site.phone}
               </a>

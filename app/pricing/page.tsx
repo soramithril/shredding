@@ -116,7 +116,7 @@ export default function PricingPage() {
         lede="Fixed quotes, confirmed in writing. No fuel levies, no per-minute charges, no invoice that grew on the drive back."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href="/quote" className="btn btn-action btn-lg">
+          <Link href="/quote" className="btn btn-primary btn-lg">
             Get my exact price
             <Icon name="arrow-right" className="size-4" />
           </Link>
@@ -128,7 +128,7 @@ export default function PricingPage() {
       </PageHead>
 
       {/* Tiers */}
-      <Section tone="paper">
+      <Section tone="soft">
         <div className="wrap">
           {site.showPrices ? (
             <>
@@ -148,14 +148,14 @@ export default function PricingPage() {
                       <div
                         className={`flex h-full flex-col rounded-lg p-8 ${
                           tier.featured
-                            ? "on-navy bg-ink text-paper"
+                            ? "on-dark bg-ink text-paper"
                             : "card"
                         }`}
                       >
                         {/* Rendered (invisible) on every card so the titles,
                             prices and feature lists line up across the row. */}
                         <span
-                          className={`mb-5 inline-flex w-fit rounded-full bg-action px-2.5 py-1 text-[0.625rem] font-bold tracking-[0.1em] text-ink uppercase ${
+                          className={`mb-5 inline-flex w-fit rounded-full bg-accent px-2.5 py-1 text-[0.625rem] font-semibold tracking-[0.1em] text-ink uppercase ${
                             tier.featured ? "" : "invisible"
                           }`}
                           aria-hidden={!tier.featured}
@@ -166,8 +166,8 @@ export default function PricingPage() {
                         <span
                           className={`inline-flex size-10 items-center justify-center rounded-md ${
                             tier.featured
-                              ? "bg-action text-ink"
-                              : "bg-paper text-navy"
+                              ? "bg-accent text-ink"
+                              : "bg-surface-2 text-ink"
                           }`}
                         >
                           <Icon name={tier.icon} className="size-5" />
@@ -175,14 +175,14 @@ export default function PricingPage() {
 
                         <h3 className="mt-5 text-lg">{tier.label}</h3>
                         <p
-                          className={`mt-2 min-h-10 text-sm leading-relaxed ${tier.featured ? "text-paper/60" : "text-slate"}`}
+                          className={`mt-2 min-h-10 text-sm leading-relaxed ${tier.featured ? "text-paper/60" : "text-muted"}`}
                         >
                           {tier.blurb}
                         </p>
 
-                        <p className="mt-6 font-display text-[2.5rem] leading-none font-bold tracking-tight">
+                        <p className="mt-6 font-display text-[2.5rem] leading-none font-semibold tracking-tight">
                           <span
-                            className={`align-middle text-sm font-semibold ${tier.featured ? "text-paper/50" : "text-slate"}`}
+                            className={`align-middle text-sm font-semibold ${tier.featured ? "text-paper/50" : "text-muted"}`}
                           >
                             from{" "}
                           </span>
@@ -192,13 +192,13 @@ export default function PricingPage() {
                             line across all four cards. */}
                         <div className="mt-2 min-h-20">
                           <p
-                            className={`text-sm ${tier.featured ? "text-paper/50" : "text-slate"}`}
+                            className={`text-sm ${tier.featured ? "text-paper/50" : "text-muted"}`}
                           >
                             {plan.unit} · {plan.includes}
                           </p>
                           {plan.extra !== null && (
                             <p
-                              className={`mt-1 text-sm ${tier.featured ? "text-paper/50" : "text-slate"}`}
+                              className={`mt-1 text-sm ${tier.featured ? "text-paper/50" : "text-muted"}`}
                             >
                               Then {price(plan.extra)} per extra box.
                             </p>
@@ -212,7 +212,7 @@ export default function PricingPage() {
                             <li key={point} className="flex items-start gap-3">
                               <Icon
                                 name="check"
-                                className={`mt-0.5 size-4 shrink-0 ${tier.featured ? "text-action-bright" : "text-action"}`}
+                                className={`mt-0.5 size-4 shrink-0 ${tier.featured ? "text-accent-light" : "text-accent"}`}
                                 strokeWidth={2.5}
                               />
                               <span
@@ -228,7 +228,7 @@ export default function PricingPage() {
 
                         <Link
                           href="/quote"
-                          className={`btn mt-8 w-full ${tier.featured ? "btn-action" : "btn-outline"}`}
+                          className={`btn mt-8 w-full ${tier.featured ? "btn-primary" : "btn-outline"}`}
                         >
                           Get a quote
                         </Link>
@@ -239,7 +239,7 @@ export default function PricingPage() {
               </div>
 
               <Reveal delay={200}>
-                <p className="mt-10 text-center text-sm text-slate-2">
+                <p className="mt-10 text-center text-sm text-muted-2">
                   Prices exclude tax. Every quote is fixed and confirmed in
                   writing before we book.
                 </p>
@@ -256,7 +256,7 @@ export default function PricingPage() {
               />
               <Reveal delay={140}>
                 <div className="mt-10 flex justify-center">
-                  <Link href="/quote" className="btn btn-navy btn-lg">
+                  <Link href="/quote" className="btn btn-accent btn-lg">
                     Get my exact price
                     <Icon name="arrow-right" className="size-4" />
                   </Link>
@@ -268,9 +268,9 @@ export default function PricingPage() {
       </Section>
 
       {/* Always included */}
-      <Section tone="navy">
+      <Section tone="ink">
         <div
-          className="envelope pointer-events-none absolute inset-0"
+          className=" pointer-events-none absolute inset-0"
           aria-hidden="true"
         />
         <div className="wrap relative">
@@ -288,7 +288,7 @@ export default function PricingPage() {
                     key={item}
                     className="flex items-start gap-3.5 border-b border-paper/10 pb-4 last:border-0"
                   >
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-action text-ink">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
                       <Icon name="check" className="size-3" strokeWidth={3} />
                     </span>
                     <span className="text-[0.9375rem] leading-relaxed text-paper/80">
@@ -317,11 +317,11 @@ export default function PricingPage() {
             {factors.map((factor, i) => (
               <Reveal key={factor.title} delay={i * 70}>
                 <div className="card h-full p-7">
-                  <span className="inline-flex size-10 items-center justify-center rounded-md bg-paper text-navy">
+                  <span className="inline-flex size-10 items-center justify-center rounded-md bg-surface-2 text-ink">
                     <Icon name={factor.icon} className="size-5" />
                   </span>
                   <h3 className="mt-5 text-lg">{factor.title}</h3>
-                  <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-slate">
+                  <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
                     {factor.body}
                   </p>
                 </div>
@@ -333,7 +333,7 @@ export default function PricingPage() {
 
       {/* Pricing FAQ */}
       {pricingFaqs.length > 0 && (
-        <Section tone="paper" size="sm">
+        <Section tone="soft" size="sm">
           <div className="wrap">
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
               <Heading

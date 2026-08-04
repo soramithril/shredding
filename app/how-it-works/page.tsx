@@ -82,7 +82,7 @@ export default function HowItWorksPage() {
         title="From your desk to a certificate, in a day."
         lede="Secure destruction shouldn't be mysterious. Here's every step, in order, including the parts most companies don't talk about."
       >
-        <Link href="/quote" className="btn btn-action btn-lg">
+        <Link href="/quote" className="btn btn-primary btn-lg">
           Get a free quote
           <Icon name="arrow-right" className="size-4" />
         </Link>
@@ -101,11 +101,11 @@ export default function HowItWorksPage() {
               {steps.map((step, i) => (
                 <Reveal as="li" key={step.number} delay={i * 70}>
                   <div className="card h-full p-6">
-                    <span className="inline-flex size-11 items-center justify-center rounded-sm bg-navy font-display text-xl font-extrabold text-white">
+                    <span className="inline-flex size-11 items-center justify-center rounded-sm bg-ink font-display text-xl font-semibold text-white">
                       {step.number}
                     </span>
                     <h3 className="mt-4 text-xl">{step.title}</h3>
-                    <p className="mt-2 leading-relaxed text-slate">
+                    <p className="mt-2 leading-relaxed text-muted">
                       {step.body}
                     </p>
                   </div>
@@ -117,7 +117,7 @@ export default function HowItWorksPage() {
       </Section>
 
       {/* Chain of custody timeline */}
-      <Section tone="paper">
+      <Section tone="soft">
         <div className="wrap">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
@@ -129,7 +129,7 @@ export default function HowItWorksPage() {
                     lede="This is the sequence we follow on every single job, whether it's one bag from a spare room or forty boxes from a records store."
                     maxWidth="max-w-md"
                   />
-                  <Link href="/quote" className="btn btn-navy mt-8">
+                  <Link href="/quote" className="btn btn-accent mt-8">
                     Book a collection
                     <Icon name="arrow-right" className="size-4" />
                   </Link>
@@ -143,21 +143,21 @@ export default function HowItWorksPage() {
                 <div className="relative pb-11 pl-9 last:pb-0">
                   {/* Dot, and the line joining it to the next stage */}
                   <span
-                    className="absolute top-1.5 left-0 size-3 rounded-full bg-action ring-4 ring-paper"
+                    className="absolute top-1.5 left-0 size-3 rounded-full bg-accent ring-4 ring-paper"
                     aria-hidden="true"
                   />
                   {i < custody.length - 1 && (
                     <span
-                      className="absolute top-5 bottom-0 left-[0.3125rem] w-px bg-line-2"
+                      className="absolute top-5 bottom-0 left-[0.3125rem] w-px bg-line"
                       aria-hidden="true"
                     />
                   )}
 
-                  <p className="text-[0.75rem] font-bold tracking-[0.12em] text-slate-2 uppercase">
+                  <p className="text-[0.75rem] font-semibold tracking-[0.12em] text-muted-2 uppercase">
                     {stage.time}
                   </p>
                   <h3 className="mt-2 text-lg leading-snug">{stage.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate">
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
                     {stage.body}
                   </p>
                 </div>
@@ -184,21 +184,21 @@ export default function HowItWorksPage() {
               <Reveal key={option.label} delay={i * 90}>
                 <div
                   className={`flex h-full flex-col rounded-lg p-8 md:p-9 ${
-                    option.featured ? "on-navy bg-ink text-paper" : "card"
+                    option.featured ? "on-dark bg-ink text-paper" : "card"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
                     <span
                       className={`inline-flex size-11 items-center justify-center rounded-md ${
                         option.featured
-                          ? "bg-action text-ink"
-                          : "bg-paper text-navy"
+                          ? "bg-accent text-ink"
+                          : "bg-surface-2 text-ink"
                       }`}
                     >
                       <Icon name={option.icon} className="size-5" />
                     </span>
                     {option.featured && (
-                      <span className="rounded-full bg-action px-2.5 py-1 text-[0.625rem] font-bold tracking-[0.1em] text-ink uppercase">
+                      <span className="rounded-full bg-accent px-2.5 py-1 text-[0.625rem] font-semibold tracking-[0.1em] text-ink uppercase">
                         Most popular
                       </span>
                     )}
@@ -207,7 +207,7 @@ export default function HowItWorksPage() {
                   <h3 className="mt-6 text-xl">{option.label}</h3>
                   <p
                     className={`mt-3 text-[0.9375rem] leading-relaxed ${
-                      option.featured ? "text-paper/70" : "text-slate"
+                      option.featured ? "text-paper/70" : "text-muted"
                     }`}
                   >
                     {option.body}
@@ -218,7 +218,7 @@ export default function HowItWorksPage() {
                       <li key={point} className="flex items-start gap-3">
                         <Icon
                           name="check"
-                          className={`mt-0.5 size-4 shrink-0 ${option.featured ? "text-action-bright" : "text-action"}`}
+                          className={`mt-0.5 size-4 shrink-0 ${option.featured ? "text-accent-light" : "text-accent"}`}
                           strokeWidth={2.5}
                         />
                         <span
@@ -239,7 +239,7 @@ export default function HowItWorksPage() {
       </Section>
 
       {/* Standards */}
-      <Section tone="paper" size="sm">
+      <Section tone="soft" size="sm">
         <div className="wrap">
           <Heading
             label="Our standards"
@@ -250,14 +250,14 @@ export default function HowItWorksPage() {
             {differentiators.map((item, i) => (
               <Reveal key={item.title} delay={Math.min(i, 5) * 60}>
                 <div className="flex gap-4">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-white text-navy ring-1 ring-line">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-white text-ink ring-1 ring-line">
                     <Icon name={item.icon} className="size-5" />
                   </span>
                   <div>
                     <h3 className="font-display text-[0.9375rem] font-semibold">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate">
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
                       {item.body}
                     </p>
                   </div>
