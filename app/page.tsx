@@ -68,12 +68,12 @@ export default function HomePage() {
                       {price(p.residential.from)}
                     </strong>{" "}
                     for {p.residential.includes}. We collect it, shred it at
-                    your kerb while you watch, and email your Certificate of
+                    your curb while you watch, and email your Certificate of
                     Destruction the same day.
                   </>
                 ) : (
                   <>
-                    We collect it, shred it at your kerb while you watch, and
+                    We collect it, shred it at your curb while you watch, and
                     email your Certificate of Destruction the same day. Fixed
                     price, agreed before we set off.
                   </>

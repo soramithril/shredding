@@ -119,24 +119,36 @@ export function formatEstimate(estimate: Estimate): string {
 }
 
 /**
- * Does this ZIP or town fall inside the service area?
- * Matches a 5-digit ZIP exactly, otherwise matches a town name loosely.
+ * Does this postal code or town fall inside the service area?
+ *
+ * Postal codes are matched as prefixes rather than exact strings, because
+ * Canadian codes carry the area in their first three characters — the forward
+ * sortation area. "L4M" therefore covers "L4M 1A1", "l4m2b3" and "L4M" alike,
+ * without anyone having to list thousands of individual codes. The same prefix
+ * logic works for UK outward codes and US ZIP prefixes, so this survives a
+ * move without a rewrite.
  */
 export function checkArea(input: string): {
   status: "covered" | "unknown" | "empty";
   town?: string;
 } {
-  const q = input.trim().toLowerCase();
-  if (!q) return { status: "empty" };
+  const raw = input.trim();
+  if (!raw) return { status: "empty" };
 
-  const zip = q.match(/\d{5}/)?.[0];
-  if (zip) {
+  // Strip spaces and hyphens so "L4M 1A1" and "l4m-1a1" both normalise.
+  const code = raw.toUpperCase().replace(/[\s-]/g, "");
+  const looksLikeCode = /^[A-Z]\d[A-Z]/.test(code) || /^\d{3,}/.test(code);
+
+  if (looksLikeCode) {
     const hit = site.serviceAreas.find((a) =>
-      (a.zips as readonly string[]).includes(zip),
+      (a.postcodes as readonly string[]).some((prefix) =>
+        code.startsWith(prefix.toUpperCase().replace(/[\s-]/g, "")),
+      ),
     );
     return hit ? { status: "covered", town: hit.town } : { status: "unknown" };
   }
 
+  const q = raw.toLowerCase();
   const hit = site.serviceAreas.find(
     (a) => a.town.toLowerCase().includes(q) || q.includes(a.town.toLowerCase()),
   );

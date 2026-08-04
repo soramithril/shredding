@@ -35,7 +35,7 @@ const custody = [
   {
     time: "At destruction",
     title: "Shredded, and witnessed if you want",
-    body: `Documents are ${site.promises.shredStandard}. On-site jobs are shredded at your kerb; you're welcome to stand and watch the whole thing.`,
+    body: `Documents are ${site.promises.shredStandard}. On-site jobs are shredded at your curb; you're welcome to stand and watch the whole thing.`,
   },
   {
     time: "Same day",
@@ -143,7 +143,7 @@ export default function HowItWorksPage() {
                 <div className="relative pb-11 pl-9 last:pb-0">
                   {/* Dot, and the line joining it to the next stage */}
                   <span
-                    className="absolute top-1.5 left-0 size-3 rounded-full bg-accent ring-4 ring-paper"
+                    className="absolute top-1.5 left-0 size-3 rounded-full bg-accent ring-4 ring-surface-2"
                     aria-hidden="true"
                   />
                   {i < custody.length - 1 && (
@@ -173,7 +173,7 @@ export default function HowItWorksPage() {
         <div className="wrap">
           <Heading
             label="Two ways to do it"
-            title="Shred at your kerb, or at our facility."
+            title="Shred at your curb, or at our facility."
             lede="Both are secure. One lets you watch; the other handles bigger volumes. We'll tell you honestly which suits your job."
             align="center"
             maxWidth="max-w-2xl"
@@ -184,7 +184,7 @@ export default function HowItWorksPage() {
               <Reveal key={option.label} delay={i * 90}>
                 <div
                   className={`flex h-full flex-col rounded-lg p-8 md:p-9 ${
-                    option.featured ? "on-dark bg-ink text-paper" : "card"
+                    option.featured ? "on-dark bg-ink text-white" : "card"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
@@ -207,7 +207,7 @@ export default function HowItWorksPage() {
                   <h3 className="mt-6 text-xl">{option.label}</h3>
                   <p
                     className={`mt-3 text-[0.9375rem] leading-relaxed ${
-                      option.featured ? "text-paper/70" : "text-muted"
+                      option.featured ? "text-white/70" : "text-muted"
                     }`}
                   >
                     {option.body}
@@ -223,7 +223,7 @@ export default function HowItWorksPage() {
                         />
                         <span
                           className={
-                            option.featured ? "text-paper/85" : "text-ink"
+                            option.featured ? "text-white/85" : "text-ink"
                           }
                         >
                           {point}

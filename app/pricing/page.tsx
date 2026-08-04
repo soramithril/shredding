@@ -51,7 +51,7 @@ const tiers = [
     featured: false,
     points: [
       "Locked consoles supplied free",
-      "Weekly, fortnightly or monthly",
+      "Weekly, biweekly or monthly",
       "Pause or cancel any time",
       "One invoice, one contact",
     ],
@@ -72,7 +72,7 @@ const tiers = [
 ] as const;
 
 const included = [
-  "Collection from wherever the paper actually is — not the kerb",
+  "Collection from wherever the paper actually is — not the curb",
   "All lifting, carrying and stairs",
   "Locked containers and sealed transport",
   "Certificate of Destruction, emailed the same day",
@@ -93,7 +93,7 @@ const factors = [
   },
   {
     title: "On-site or off-site",
-    body: "Shredding at your kerb while you watch costs a little more than sealed collection. Both are secure.",
+    body: "Shredding at your curb while you watch costs a little more than sealed collection. Both are secure.",
     icon: "eye" as const,
   },
   {
@@ -148,7 +148,7 @@ export default function PricingPage() {
                       <div
                         className={`flex h-full flex-col rounded-lg p-8 ${
                           tier.featured
-                            ? "on-dark bg-ink text-paper"
+                            ? "on-dark bg-ink text-white"
                             : "card"
                         }`}
                       >
@@ -175,14 +175,14 @@ export default function PricingPage() {
 
                         <h3 className="mt-5 text-lg">{tier.label}</h3>
                         <p
-                          className={`mt-2 min-h-10 text-sm leading-relaxed ${tier.featured ? "text-paper/60" : "text-muted"}`}
+                          className={`mt-2 min-h-10 text-sm leading-relaxed ${tier.featured ? "text-white/60" : "text-muted"}`}
                         >
                           {tier.blurb}
                         </p>
 
                         <p className="mt-6 font-display text-[2.5rem] leading-none font-semibold tracking-tight">
                           <span
-                            className={`align-middle text-sm font-semibold ${tier.featured ? "text-paper/50" : "text-muted"}`}
+                            className={`align-middle text-sm font-semibold ${tier.featured ? "text-white/50" : "text-muted"}`}
                           >
                             from{" "}
                           </span>
@@ -192,13 +192,13 @@ export default function PricingPage() {
                             line across all four cards. */}
                         <div className="mt-2 min-h-20">
                           <p
-                            className={`text-sm ${tier.featured ? "text-paper/50" : "text-muted"}`}
+                            className={`text-sm ${tier.featured ? "text-white/50" : "text-muted"}`}
                           >
                             {plan.unit} · {plan.includes}
                           </p>
                           {plan.extra !== null && (
                             <p
-                              className={`mt-1 text-sm ${tier.featured ? "text-paper/50" : "text-muted"}`}
+                              className={`mt-1 text-sm ${tier.featured ? "text-white/50" : "text-muted"}`}
                             >
                               Then {price(plan.extra)} per extra box.
                             </p>
@@ -206,7 +206,7 @@ export default function PricingPage() {
                         </div>
 
                         <ul
-                          className={`mt-5 flex-1 space-y-3 border-t pt-6 text-[0.9375rem] ${tier.featured ? "border-paper/12" : "border-line"}`}
+                          className={`mt-5 flex-1 space-y-3 border-t pt-6 text-[0.9375rem] ${tier.featured ? "border-white/12" : "border-line"}`}
                         >
                           {tier.points.map((point) => (
                             <li key={point} className="flex items-start gap-3">
@@ -217,7 +217,7 @@ export default function PricingPage() {
                               />
                               <span
                                 className={
-                                  tier.featured ? "text-paper/85" : "text-ink"
+                                  tier.featured ? "text-white/85" : "text-ink"
                                 }
                               >
                                 {point}
@@ -286,12 +286,12 @@ export default function PricingPage() {
                 {included.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3.5 border-b border-paper/10 pb-4 last:border-0"
+                    className="flex items-start gap-3.5 border-b border-white/10 pb-4 last:border-0"
                   >
                     <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
                       <Icon name="check" className="size-3" strokeWidth={3} />
                     </span>
-                    <span className="text-[0.9375rem] leading-relaxed text-paper/80">
+                    <span className="text-[0.9375rem] leading-relaxed text-white/80">
                       {item}
                     </span>
                   </li>

@@ -60,7 +60,7 @@ export default function ServiceAreasPage() {
                         {area.town}
                       </span>
                       <span className="mt-0.5 block text-[0.8125rem] text-muted">
-                        {area.zips.join(" · ")}
+                        {area.postcodes.join(" · ")}
                       </span>
                     </span>
                   </span>
@@ -90,7 +90,7 @@ export default function ServiceAreasPage() {
             />
 
             <Reveal delay={120}>
-              <div className="rounded-lg border border-paper/12 bg-surface-2/[0.04] p-8">
+              <div className="rounded-lg border border-white/12 bg-white/5 p-8">
                 <h3 className="text-lg">Two ways to find out in a minute</h3>
                 <div className="mt-6 flex flex-col gap-3">
                   <Link href="/quote" className="btn btn-primary">
@@ -102,7 +102,7 @@ export default function ServiceAreasPage() {
                     Call {site.phone}
                   </a>
                 </div>
-                <p className="mt-6 text-[0.8125rem] leading-relaxed text-paper/50">
+                <p className="mt-6 text-[0.8125rem] leading-relaxed text-white/50">
                   We reply to every enquiry within{" "}
                   {site.promises.responseTime} during business hours — including
                   the ones we have to turn down.

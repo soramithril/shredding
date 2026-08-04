@@ -48,7 +48,7 @@ export const services: Service[] = [
     short:
       "Old statements, tax records and mail collected from your door and destroyed.",
     description:
-      "You do not have to load your car, queue at a drop-off, or feed a desktop shredder one page at a time. We come to your house, carry it out, and shred it — at the kerb, while you watch, if you want.",
+      "You do not have to load your car, queue at a drop-off, or feed a desktop shredder one page at a time. We come to your house, carry it out, and shred it — at the curb, while you watch, if you want.",
     icon: "home",
     bestFor: "Homes, home offices, downsizing, estate clear-outs",
     priceFrom: `${site.currency}${site.pricing.residential.from}`,
@@ -79,7 +79,7 @@ export const services: Service[] = [
   {
     slug: "scheduled",
     title: "Scheduled collections",
-    short: "Locked consoles on site, emptied weekly, fortnightly or monthly.",
+    short: "Locked consoles on site, emptied weekly, biweekly or monthly.",
     description:
       "We place lockable collection consoles wherever paper piles up, then come back on a schedule that suits you. Staff drop documents in; nobody has to think about it again.",
     icon: "calendar",
@@ -87,7 +87,7 @@ export const services: Service[] = [
     priceFrom: `${site.currency}${site.pricing.scheduled.from}`,
     bullets: [
       "Consoles and 64-gallon bins supplied free",
-      "Weekly, fortnightly, monthly or on-call",
+      "Weekly, biweekly, monthly or on-call",
       "Only the key holder can open a console",
       "Change or pause any time — no lock-in contract",
     ],
@@ -164,7 +164,7 @@ export const steps: Step[] = [
   {
     number: "3",
     title: "Shredded and certified",
-    body: `Documents are ${site.promises.shredStandard}. Watch it happen at your kerb if you like. Your Certificate of Destruction is emailed the same day.`,
+    body: `Documents are ${site.promises.shredStandard}. Watch it happen at your curb if you like. Your Certificate of Destruction is emailed the same day.`,
     icon: "certificate",
   },
 ];
@@ -183,7 +183,7 @@ export const differentiators: Feature[] = [
   },
   {
     title: "You can stand and watch",
-    body: "We shred on-site, at your kerb, while you are there. It costs nothing extra and it is the only way to be certain.",
+    body: "We shred on-site, at your curb, while you are there. It costs nothing extra and it is the only way to be certain.",
     icon: "eye",
   },
   {
@@ -232,22 +232,27 @@ export const localAdvantage = [
   },
 ];
 
+/**
+ * Canadian and Ontario obligations. Privacy law is jurisdictional — if you ever
+ * work outside Ontario these are the first entries to revisit, because citing
+ * another country's statutes is worse than citing none at all.
+ */
 export const compliance = [
   {
-    label: "HIPAA",
-    body: "Protected health information must be unreadable before disposal.",
+    label: "PIPEDA",
+    body: "Federal law requires personal information to be securely destroyed once you no longer need it.",
   },
   {
-    label: "FACTA",
-    body: "Consumer report information has to be destroyed, not just binned.",
+    label: "PHIPA",
+    body: "Ontario health information custodians must dispose of records in a way that keeps them confidential.",
   },
   {
-    label: "GLBA",
-    body: "Financial institutions must protect customer records through disposal.",
+    label: "CRA retention",
+    body: "Business records must be kept six years. After that, destroying them properly is on you.",
   },
   {
-    label: "State privacy law",
-    body: "Most states require reasonable steps to destroy records holding personal data.",
+    label: "FIPPA & MFIPPA",
+    body: "Ontario public bodies and municipalities carry their own disposal duties for personal records.",
   },
 ];
 
@@ -268,7 +273,7 @@ export const faqs: Faq[] = [
   {
     question: "Can I watch my documents being destroyed?",
     answer:
-      "Yes, and we would encourage it. On-site jobs are shredded in the truck at your kerb and you are welcome to stand and watch the whole thing. It is the simplest possible proof the job was done.",
+      "Yes, and we would encourage it. On-site jobs are shredded in the truck at your curb and you are welcome to stand and watch the whole thing. It is the simplest possible proof the job was done.",
   },
   {
     question: "What is a Certificate of Destruction, and why does it matter?",
@@ -292,7 +297,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "Which areas do you cover?",
-    answer: `We collect across ${site.serviceRegion} and travel up to ${site.serviceRadius} for larger jobs. Use the ZIP checker on this site, or just call and ask.`,
+    answer: `We collect across ${site.serviceRegion} and travel up to ${site.serviceRadius} for larger jobs. Use the postal code checker on this site, or just call and ask.`,
   },
   {
     question: "Do you shred anything besides paper?",

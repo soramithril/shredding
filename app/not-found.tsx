@@ -4,18 +4,18 @@ import { site, telHref } from "@/config/site";
 
 export default function NotFound() {
   return (
-    <section className="on-dark relative flex min-h-[70vh] items-center overflow-hidden bg-ink text-paper">
+    <section className="on-dark relative flex min-h-[70vh] items-center overflow-hidden bg-ink text-white">
       <div
         className=" pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
       <div className="wrap relative py-20 text-center">
-        <p className="eyebrow justify-center">Error 404</p>
+        <p className="label justify-center">Error 404</p>
         <h1 className="mx-auto mt-6 max-w-2xl text-[clamp(2.25rem,1.3rem+3.2vw,3.5rem)] leading-[1.03]">
           This page has been{" "}
           <span className="text-accent-light">securely destroyed</span>.
         </h1>
-        <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-paper/70">
+        <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-white/70">
           At least, that&apos;s our story. Whatever you were looking for
           isn&apos;t here — but everything else is one click away.
         </p>
@@ -30,9 +30,9 @@ export default function NotFound() {
           </Link>
         </div>
 
-        <p className="mt-10 text-sm text-paper/50">
+        <p className="mt-10 text-sm text-white/50">
           Or just call us on{" "}
-          <a href={telHref} className="font-semibold text-paper">
+          <a href={telHref} className="font-semibold text-white">
             {site.phone}
           </a>
           .

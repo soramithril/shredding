@@ -55,7 +55,11 @@ Everything marked `// TODO` in `config/site.ts`.
 - [ ] Real phone number (`phone` **and** `phoneHref`)
 - [ ] Real email and domain
 - [ ] Real city in `serviceCity` / `serviceRegion` — it is in the H1 and the page title
-- [ ] Real towns **and ZIP codes** in `serviceAreas` — this powers the ZIP checker
+- [ ] Check `config/content.ts` → `compliance` still names the right statutes
+      if you ever work outside Ontario (currently PIPEDA, PHIPA, CRA, FIPPA)
+- [ ] Real towns **and postal-code prefixes** in `serviceAreas` — this powers the
+      coverage checker. Canadian codes match on the first three characters (the
+      forward sortation area), so `L4M` covers all of `L4M *`
 - [ ] Real prices in `pricing` and `estimator`, or set `showPrices: false`
 - [ ] Licence number and insurance amount in `credentials`
 - [ ] Connect the quote form (below)

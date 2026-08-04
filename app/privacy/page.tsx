@@ -13,7 +13,7 @@ export const metadata: Metadata = {
    TEMPLATE — not legal advice.
    This is an honest, plain-English starting point that reflects how the site
    actually behaves. Have it reviewed against the rules that apply to you
-   (state privacy laws, GDPR/UK GDPR if you serve those customers, and any
+   (PIPEDA federally, PHIPA if you handle Ontario health records, and any
    sector rules) before you rely on it.
    --------------------------------------------------------------------------- */
 
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
 
           <h2>Security</h2>
           <p>
-            We use reasonable technical and organisational measures to protect
+            We use reasonable technical and organizational measures to protect
             your information, including access controls and encrypted
             connections to this website. No system is perfect, and we will tell
             you promptly if a breach affects your information.
@@ -137,11 +137,13 @@ export default function PrivacyPage() {
 
           <h2>Your rights</h2>
           <p>
-            Depending on where you live, you may have the right to ask us for a
-            copy of the information we hold about you, to correct it, to delete
-            it, or to object to how we use it. To make a request, email{" "}
-            <a href={mailHref}>{site.email}</a> and we will respond within the
-            time your local law requires.
+            Under Canada&apos;s Personal Information Protection and Electronic
+            Documents Act (PIPEDA) you may ask us for a copy of the information
+            we hold about you, ask us to correct it, or withdraw your consent to
+            our using it. Email <a href={mailHref}>{site.email}</a> and we will
+            respond within 30 days, as PIPEDA requires. If you are not satisfied
+            with our answer you can complain to the Office of the Privacy
+            Commissioner of Canada at priv.gc.ca.
           </p>
 
           <h2>Children</h2>

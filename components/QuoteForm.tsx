@@ -318,14 +318,14 @@ export function QuoteForm({
           <>
             <div className="mb-5">
               <label className="field-label" htmlFor={fid("location")}>
-                Your ZIP code or town
+                Your {site.postcodeLabel} or town
               </label>
               <input
                 id={fid("location")}
                 className="field"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                placeholder={site.serviceAreas[0].zips[0]}
+                placeholder={`${site.serviceAreas[0].postcodes[0]} 1A1`}
                 autoComplete="postal-code"
                 inputMode="text"
               />

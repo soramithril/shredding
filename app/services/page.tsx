@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { serviceSchema } from "@/lib/schema";
 
 import { site, telHref } from "@/config/site";
-import { services } from "@/config/content";
+import { services, compliance } from "@/config/content";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -81,7 +81,7 @@ export default function ServicesPage() {
                       <Icon name={service.icon} className="size-6" />
                     </span>
                   </div>
-                  <p className="eyebrow mt-6">
+                  <p className="label mt-6">
                     Service {String(index + 1).padStart(2, "0")}
                   </p>
                   <h2 className="mt-3 text-[clamp(1.75rem,1.2rem+1.9vw,2.5rem)] leading-[1.08]">
@@ -119,7 +119,7 @@ export default function ServicesPage() {
                     <ul className="mt-6 space-y-4">
                       {service.bullets.map((bullet) => (
                         <li key={bullet} className="flex gap-3.5">
-                          <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
+                          <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-white">
                             <Icon
                               name="check"
                               className="size-3"
@@ -141,6 +141,53 @@ export default function ServicesPage() {
       })}
 
       {/* Not on the list */}
+      {/* ── Compliance ──────────────────────────────────────────────────
+          Business customers are usually here because someone told them they
+          have a legal duty, not because they want a nicer bin. Naming the
+          actual statutes is what makes the service feel like the answer. */}
+      <Section tone="soft" size="md">
+        <div className="wrap">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <Heading
+                label="Compliance"
+                title="The paperwork a regulator will actually ask for."
+                lede={`If your business holds personal, health or financial records, a dumpster is not disposal. Every job we do in ${site.serviceRegion} ends with a dated Certificate of Destruction built to sit in your compliance file.`}
+              />
+              <Reveal delay={100}>
+                <Link href="/quote" className="btn btn-primary mt-7">
+                  Talk to us about compliance
+                  <Icon name="arrow-right" className="size-4" />
+                </Link>
+              </Reveal>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {compliance.map((item, i) => (
+                <Reveal key={item.label} delay={i * 60}>
+                  <div className="card h-full p-6">
+                    <h3 className="font-display text-[1.0625rem] font-semibold text-accent">
+                      {item.label}
+                    </h3>
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
+                      {item.body}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          <Reveal delay={160}>
+            <p className="mt-10 max-w-3xl text-[0.8125rem] leading-relaxed text-muted-2">
+              General information about why secure destruction matters, not
+              legal advice. Your obligations depend on your sector and where you
+              operate — check with your own advisor.
+            </p>
+          </Reveal>
+        </div>
+      </Section>
+
       <Section tone="ink" size="sm">
         <div className="wrap relative">
           <Heading

@@ -68,7 +68,7 @@ export default function TermsPage() {
           <h2>3. What you agree to</h2>
           <ul>
             <li>
-              That you own the material, or are authorised by its owner to have
+              That you own the material, or are authorized by its owner to have
               it destroyed.
             </li>
             <li>
@@ -160,9 +160,11 @@ export default function TermsPage() {
 
           <h2>10. Governing law</h2>
           <p>
-            These terms are governed by the laws of {site.address.region},{" "}
-            {site.address.country}, and the courts there have exclusive
-            jurisdiction. {/* TODO: confirm with your lawyer */}
+            These terms are governed by the laws of{" "}
+            {site.address.regionName} and the federal laws of{" "}
+            {site.address.countryName} that apply there, and the courts of{" "}
+            {site.address.regionName} have exclusive jurisdiction.{" "}
+            {/* TODO: confirm with your lawyer */}
           </p>
 
           <h2>Contact</h2>

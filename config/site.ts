@@ -41,16 +41,18 @@ export const site = {
    * 37% of them close on the first call — which is why the number appears in
    * the top bar, the header, the hero, every section break and the mobile bar.
    */
-  phone: "(555) 555-0123", // TODO
-  phoneHref: "+15555550123", // TODO — E.164, used for click-to-call
+  phone: "(705) 555-0123", // TODO — 705/249 is the Barrie–Orillia area code
+  phoneHref: "+17055550123", // TODO — E.164, used for click-to-call
   email: "hello@shredyready.com", // TODO
 
   address: {
     street: "123 Example Street", // TODO
-    city: "Springfield", // TODO
-    region: "IL", // TODO — state / province
-    postalCode: "62701", // TODO
-    country: "US",
+    city: "Barrie", // TODO
+    region: "ON", // short form, used in structured data
+    regionName: "Ontario", // long form, used in the legal pages
+    postalCode: "L4M 1A1", // TODO
+    country: "CA",
+    countryName: "Canada",
   },
 
   hours: [
@@ -61,27 +63,29 @@ export const site = {
 
   // ── Coverage ──────────────────────────────────────────────────────────────
   /** Used in headlines. Local specificity is the strongest local-SEO signal. */
-  serviceRegion: "Springfield & Central Illinois", // TODO
-  /** Short version for use mid-sentence. */
-  serviceCity: "Springfield", // TODO
-  serviceRadius: "40 miles", // TODO
+  serviceRegion: "Barrie, Orillia & Innisfil",
+  /** The single town that leads the H1 and the page title. Pick the biggest. */
+  serviceCity: "Barrie",
+  serviceRadius: "50 km",
+  /** "postal code" in Canada/UK, "ZIP code" in the US. Used on every form. */
+  postcodeLabel: "postal code",
 
   /**
-   * Every town you cover. Used by the ZIP checker, the service-area page and
-   * the structured data. More entries = more local searches you can appear in.
+   * Every town you cover. Drives the postal-code checker, the service-area
+   * page and the structured data.
+   *
+   * `postcodes` are matched as PREFIXES, so a Canadian forward sortation area
+   * ("L4M") matches every code inside it ("L4M 1A1", "l4m2b3"). The same field
+   * works for UK outward codes or US ZIP prefixes if you ever move.
+   *
+   * Only list towns you genuinely serve — an unlisted caller still gets a
+   * "call us and we'll tell you honestly" rather than a dead end. To add one:
+   *   { town: "Alliston", postcodes: ["L9R"] },
    */
   serviceAreas: [
-    // TODO: replace with the towns and ZIPs you actually cover
-    { town: "Springfield", zips: ["62701", "62702", "62703", "62704"] },
-    { town: "Chatham", zips: ["62629"] },
-    { town: "Sherman", zips: ["62684"] },
-    { town: "Rochester", zips: ["62563"] },
-    { town: "Petersburg", zips: ["62675"] },
-    { town: "Jacksonville", zips: ["62650"] },
-    { town: "Taylorville", zips: ["62568"] },
-    { town: "Lincoln", zips: ["62656"] },
-    { town: "Decatur", zips: ["62521", "62522", "62526"] },
-    { town: "Bloomington", zips: ["61701", "61704"] },
+    { town: "Barrie", postcodes: ["L4M", "L4N"] },
+    { town: "Orillia", postcodes: ["L3V"] },
+    { town: "Innisfil", postcodes: ["L9S"] },
   ],
 
   // ── Credentials shown above the fold ──────────────────────────────────────
@@ -156,6 +160,7 @@ export const site = {
 
   // ── Pricing ───────────────────────────────────────────────────────────────
   showPrices: true,
+  /** Prices are in Canadian dollars. */
   currency: "$",
 
   /**

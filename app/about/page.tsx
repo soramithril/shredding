@@ -192,14 +192,14 @@ export default function AboutPage() {
                 {newCompanyReasons.map((reason, i) => (
                   <li
                     key={reason.title}
-                    className="flex gap-5 border-b border-paper/10 pb-5 last:border-0 last:pb-0"
+                    className="flex gap-5 border-b border-white/10 pb-5 last:border-0 last:pb-0"
                   >
                     <span className="font-display text-2xl font-semibold text-accent-light/50">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div>
                       <h3 className="text-lg leading-snug">{reason.title}</h3>
-                      <p className="mt-2 text-[0.9375rem] leading-relaxed text-paper/65">
+                      <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/65">
                         {reason.body}
                       </p>
                     </div>
@@ -212,7 +212,7 @@ export default function AboutPage() {
           {/* Certifications appear here automatically once you add them */}
           {site.certifications.length > 0 && (
             <Reveal delay={200}>
-              <div className="mt-16 border-t border-paper/12 pt-10">
+              <div className="mt-16 border-t border-white/12 pt-10">
                 <h3 className="font-display text-[0.75rem] font-semibold tracking-[0.14em] text-accent-light uppercase">
                   Accreditations
                 </h3>
@@ -220,10 +220,10 @@ export default function AboutPage() {
                   {site.certifications.map((cert) => (
                     <li
                       key={cert.label}
-                      className="rounded-md border border-paper/15 px-5 py-4"
+                      className="rounded-md border border-white/15 px-5 py-4"
                     >
                       <span className="block font-semibold">{cert.label}</span>
-                      <span className="mt-1 block text-sm text-paper/60">
+                      <span className="mt-1 block text-sm text-white/60">
                         {cert.detail}
                       </span>
                     </li>
@@ -240,7 +240,7 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <Reveal>
-              <div className="relative overflow-hidden rounded-xl bg-ink p-10 text-paper md:p-14">
+              <div className="relative overflow-hidden rounded-xl bg-ink p-10 text-white md:p-14">
                 <div
                   className=" pointer-events-none absolute inset-0 opacity-40"
                   aria-hidden="true"
@@ -251,7 +251,7 @@ export default function AboutPage() {
                 <p className="relative mt-8 font-display text-[4rem] leading-none font-semibold tracking-tight text-accent-light">
                   {site.promises.recycledPercent}%
                 </p>
-                <p className="relative mt-3 text-lg text-paper/80">
+                <p className="relative mt-3 text-lg text-white/80">
                   of the paper we shred is recycled into new paper products.
                 </p>
               </div>

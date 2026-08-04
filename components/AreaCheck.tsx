@@ -32,7 +32,7 @@ export function AreaCheck({ tone = "light" }: { tone?: "light" | "dark" }) {
       <p
         className={`mt-2 text-[0.9375rem] ${dark ? "text-white/70" : "text-muted"}`}
       >
-        Enter your ZIP code or town and find out in one second.
+        Enter your {site.postcodeLabel} or town and find out in one second.
       </p>
 
       <form
@@ -43,7 +43,7 @@ export function AreaCheck({ tone = "light" }: { tone?: "light" | "dark" }) {
         }}
       >
         <label className="sr-only" htmlFor="area-check">
-          ZIP code or town
+          {site.postcodeLabel} or town
         </label>
         <input
           id="area-check"
@@ -53,7 +53,7 @@ export function AreaCheck({ tone = "light" }: { tone?: "light" | "dark" }) {
             setValue(e.target.value);
             setChecked(false);
           }}
-          placeholder={site.serviceAreas[0].zips[0]}
+          placeholder={`${site.serviceAreas[0].postcodes[0]} 1A1`}
           autoComplete="postal-code"
         />
         <button type="submit" className="btn btn-primary">
