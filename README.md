@@ -121,14 +121,17 @@ npm run lint
 
 ### GitHub Pages (already wired up)
 
-`.github/workflows/deploy.yml` builds the site and publishes it on every push,
-and turns Pages on itself the first time it runs (`enablement: true`). There is
-nothing to click — push, wait a couple of minutes, and the site is live at
-`https://<your-username>.github.io/shredding/`.
+`.github/workflows/deploy.yml` builds and publishes the site on every push.
+One switch has to be flicked by hand first — the token GitHub Actions gives the
+job can deploy to Pages but is not permitted to create the Pages site:
 
-If your account or organisation blocks that API, switch it on by hand instead:
-**Settings → Pages → Build and deployment → Source: GitHub Actions**, then
-re-run the workflow.
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions**
+2. **Actions → Deploy to GitHub Pages → Run workflow** (or just push again).
+3. A minute or two later the site is live at
+   `https://<your-username>.github.io/shredding/`.
+
+Until step 1 is done the run stops at "Work out where the site will live" with
+*Get Pages site failed … Not Found*. That is the only thing it means.
 
 The workflow picks the URL up from `actions/configure-pages`, so the base path
 and every canonical URL stay correct even if you rename the repo. Nothing in
