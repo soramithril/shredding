@@ -31,6 +31,8 @@ export type IconKey =
   | "close"
   | "chevron-down"
   | "quote"
+  | "star"
+  | "clock-fast"
   | "shredder";
 
 const paths: Record<IconKey, React.ReactNode> = {
@@ -165,6 +167,16 @@ const paths: Record<IconKey, React.ReactNode> = {
   quote: (
     <path d="M9.5 6.5C6.6 7.7 5 10.2 5 13.5v4h5.5v-6H8c0-1.9.6-3.3 1.5-4Zm9 0c-2.9 1.2-4.5 3.7-4.5 7v4H19.5v-6H17c0-1.9.6-3.3 1.5-4Z" />
   ),
+  star: (
+    <path d="M12 3.6l2.6 5.3 5.9.85-4.25 4.15 1 5.85-5.25-2.76-5.25 2.76 1-5.85L3.5 9.75l5.9-.85z" />
+  ),
+  "clock-fast": (
+    <>
+      <path d="M12.5 20.4a8.5 8.5 0 1 0-8.4-9.9" />
+      <path d="M12.5 7.5V12l3 1.9" />
+      <path d="M2 8.5h5M2.6 12h3.4" />
+    </>
+  ),
   shredder: (
     <>
       <rect x="3" y="4.5" width="18" height="6.5" rx="2" />
@@ -174,7 +186,11 @@ const paths: Record<IconKey, React.ReactNode> = {
   ),
 };
 
-const filled: Partial<Record<IconKey, boolean>> = { phone: true, quote: true };
+const filled: Partial<Record<IconKey, boolean>> = {
+  phone: true,
+  quote: true,
+  star: true,
+};
 
 export function Icon({
   name,

@@ -1,82 +1,109 @@
 # Shredy Ready — website
 
-A complete marketing and lead-generation site for a document collection and
-shredding service. Built with Next.js, TypeScript and Tailwind CSS. Every page
-is pre-rendered to static HTML, so it loads fast and can be hosted almost
-anywhere, free.
+A lead-generation website for a local document collection and shredding
+service. Next.js + TypeScript + Tailwind, every page pre-rendered to static
+HTML so it loads fast and hosts anywhere for free.
+
+It is not designed to win a design award. It is designed to turn visitors into
+phone calls and quote requests, and every layout decision below is traceable to
+published conversion research.
 
 ---
 
 ## The one file you actually need
 
-**`config/site.ts`** holds every business detail on the site — name, phone
-number, email, prices, opening hours, service areas, social links. Change a
-value there and it updates everywhere: page titles, the footer, the logo, the
-legal pages, the sitemap, the Google structured data, the social share image.
+**`config/site.ts`** holds every business detail — name, phone, prices,
+credentials, service areas, reviews, photos. Change a value there and it
+updates everywhere: page titles, footer, logo, legal pages, sitemap, Google
+structured data, social share image.
 
-**Renaming the company** is two lines:
+**Renaming the company** is three lines:
 
 ```ts
-name: "Shredy Ready",        // ← your new trading name
-domain: "shredyready.com",   // ← your new domain
+name: "Shredy Ready",
+domain: "shredyready.com",
 url: "https://shredyready.com",
 ```
 
-No design work, no find-and-replace. The logo is drawn from the name, so it
-rebrands itself.
+`config/content.ts` holds the words — services, process steps, FAQs.
 
-`config/content.ts` holds the words — services, process steps, FAQs. Add,
-remove or reword items and the pages render whatever is in those lists.
+---
+
+## Why the site is built this way
+
+| Decision | Evidence |
+| --- | --- |
+| Phone number is the biggest element in the header, in every section, and in a sticky mobile bar | Phone leads convert at ~46% vs 7.8% for web leads overall; calls close 10–12× better than form fills; 37% close on the first call |
+| Quote form is three steps, not one screen | Multi-step forms convert 86–206% better than the same questions shown at once |
+| No step shows more than three fields | 3 fields ≈ 23% completion, 5 ≈ 17%, 7 ≈ 11%, 10+ ≈ 7% |
+| Phone number is asked on step 3, never earlier | The phone field is the single most damaging field on a form, ~−19% on its own |
+| Step 1 gives a real price before asking anything personal | The best-converting shredding operators all publish a 30-second estimate with no details required |
+| Trust badges sit beside the buttons, not in a band of their own | Badges adjacent to a CTA lift conversion ~12.6% |
+| Prices are published on the homepage | The highest-rated independent shredders lead with the number |
+| Reviews sit mid-page | Doubt appears around halfway down; proof has to be waiting there |
+| Headlines are plain and name the city | Straightforward headlines beat clever ones ~88% of the time on lead-gen pages |
+| Almost no JavaScript, no animation libraries, static HTML | ~8% conversion per 0.1s of load time; INP is now a ranking signal |
+
+Sources are listed at the bottom of this file.
 
 ---
 
 ## Before you go live
 
-Everything marked `// TODO` in `config/site.ts` is a placeholder.
+Everything marked `// TODO` in `config/site.ts`.
 
 - [ ] Real phone number (`phone` **and** `phoneHref`)
-- [ ] Real email address
-- [ ] Real domain in `domain` and `url`
-- [ ] Real service areas — list every town you cover, it matters for local search
-- [ ] Real prices in `pricing`, or set `showPrices: false` to quote every job
-- [ ] Business address (used for the Google Business listing data)
-- [ ] Connect the quote form (see below)
-- [ ] Have `app/privacy/page.tsx` and `app/terms/page.tsx` reviewed by a lawyer
+- [ ] Real email and domain
+- [ ] Real city in `serviceCity` / `serviceRegion` — it is in the H1 and the page title
+- [ ] Real towns **and ZIP codes** in `serviceAreas` — this powers the ZIP checker
+- [ ] Real prices in `pricing` and `estimator`, or set `showPrices: false`
+- [ ] Licence number and insurance amount in `credentials`
+- [ ] Connect the quote form (below)
+- [ ] Add photos (below) — the biggest single improvement left
+- [ ] Have `app/privacy` and `app/terms` reviewed by a lawyer
+- [ ] Set up a Google Business Profile and start collecting reviews
 
-Two things are deliberately left **empty**, and should stay that way until
-they're true:
+Three things are deliberately **empty** and should stay that way until true:
 
-- `testimonials` — the reviews section is hidden while this is empty. Invented
-  reviews are a legal and reputational risk, and an absent section costs you
-  nothing. Paste real ones in and the section appears on its own.
-- `certifications` — same. Don't claim NAID AAA or similar until you hold it.
+- `reviews` — the stars in the hero, the reviews section and the aggregate
+  rating in Google's structured data all stay hidden while the count is 0.
+  Invented review markup is a Google penalty and a legal risk.
+- `certifications` — NAID AAA and similar are audited. Do not claim one you
+  do not hold.
+- `credentials.licenseNumber` / `bbbRating` — shown only when set.
 
-The About page says plainly that the business is new, and offers reasons to
-choose it anyway. That's deliberate — it's more persuasive than fake social
-proof, and it can't backfire.
+Reviews are the highest-return thing you can collect: every 0.1 of a star is
+worth roughly 4.4% more conversion, and replying to all your reviews is worth
+about 16% on its own.
 
 ---
 
-## Making the quote form send you email
+## Photos
 
-The form works out of the box with no setup: it opens the visitor's email app
-with every answer pre-filled and addressed to you. That's a fallback, not a
-plan — some people will drop off. Wire up a real form service (both have free
-tiers, neither needs a server):
+`/public/photos/README.txt` has the shot list — six phone photos, about twenty
+minutes of work. Around 68% of local-service sites use stock imagery, and it is
+the fastest way to look like everyone else.
 
-**Web3Forms** — sign up at web3forms.com, copy your access key:
+Every slot is optional. Leave one empty and that section closes up; the site
+never shows a broken frame.
+
+---
+
+## Making the quote form reach you
+
+It works with no setup — it falls back to opening the visitor's email app with
+every answer filled in. That is a safety net, not a plan. Wire up a free
+service:
 
 ```ts
-form: { provider: "web3forms", key: "your-access-key-here" },
-```
-
-**Formspree** — create a form at formspree.io, copy the endpoint URL:
-
-```ts
+form: { provider: "web3forms", key: "your-access-key" },
+// or
 form: { provider: "formspree", key: "https://formspree.io/f/xxxxxxx" },
 ```
 
-Submissions then land in your inbox. Nothing else needs changing.
+Then answer within an hour. Lead conversion drops roughly 80% once five
+minutes have passed, which is why the site promises a response time — make
+sure it is one you can keep.
 
 ---
 
@@ -85,68 +112,72 @@ Submissions then land in your inbox. Nothing else needs changing.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run start    # serve the production build
+npm run build
+npm run start
 npm run lint
 ```
 
-## Putting it online
+## Deploying
 
-The site is static, so any host works. The simplest route:
+Static, so anything works. Simplest: push to GitHub → vercel.com → **Add New →
+Project** → pick the repo → deploy → add your domain. About a minute.
 
-1. Push this repository to GitHub.
-2. Go to vercel.com, sign in with GitHub, **Add New → Project**, pick this repo.
-3. Accept the defaults and deploy. It'll be live in about a minute.
-4. Add your domain under **Settings → Domains**.
-
-Netlify and Cloudflare Pages work the same way (build command `npm run build`).
-
-After it's live, two things worth doing the same day:
-
-- Create a **Google Business Profile** — for a local service business it usually
-  drives more calls than the website does. The site already publishes matching
-  structured data.
-- Submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
+Then submit `https://yourdomain.com/sitemap.xml` in Google Search Console, and
+set up your Google Business Profile — for a local service business it usually
+drives more calls than the website does. The site already publishes matching
+LocalBusiness structured data.
 
 ---
 
-## What's in here
+## What is in here
 
-| Page | Path | Purpose |
-| --- | --- | --- |
-| Home | `/` | The full pitch, top to bottom |
-| Services | `/services` | Six services in detail |
-| How it works | `/how-it-works` | Chain of custody, on-site vs off-site |
-| Pricing | `/pricing` | Starting prices and what moves them |
-| Service areas | `/service-areas` | Towns covered — local SEO |
-| FAQ | `/faq` | Twelve common questions |
-| About | `/about` | Story, values, sustainability |
-| Get a quote | `/quote` | The main conversion page |
-| Contact | `/contact` | Phone, email, hours, form |
-| Privacy / Terms | `/privacy`, `/terms` | Legal templates |
+| Page | Path |
+| --- | --- |
+| Home | `/` |
+| Get an instant price | `/quote` |
+| Services | `/services` |
+| Pricing | `/pricing` |
+| How it works | `/how-it-works` |
+| Service areas | `/service-areas` |
+| FAQ | `/faq` |
+| About | `/about` |
+| Contact | `/contact` |
+| Privacy / Terms | `/privacy`, `/terms` |
 
 ```
 config/site.ts        ← all business details (edit this)
 config/content.ts     ← services, steps, FAQs (edit this)
-components/           ← reusable pieces (header, footer, form, cards…)
-app/                  ← one folder per page
+lib/estimate.ts       ← the pricing maths + ZIP matching
+components/QuoteForm  ← the three-step estimator
+components/Trust      ← badges, stars, guarantee (all config-driven)
 app/globals.css       ← colours, type, buttons — the design system
-lib/schema.ts         ← Google structured data, generated from config
+public/photos/        ← drop your photos here
 ```
 
 ## Design notes
 
-- **Palette**: warm paper `#f7f7f2`, near-black ink `#0b1310`, and one signal
-  colour — lime `#c9f24c`. Green does double duty here: secure, and recycled.
-  All defined as tokens at the top of `app/globals.css`.
-- **Type**: Space Grotesk for headings, Inter for body.
-- **Motion**: content fades in on scroll, and is disabled entirely for visitors
-  who have "reduce motion" turned on. If JavaScript fails, everything is
-  visible anyway.
-- **Mobile**: a fixed Call / Free quote bar sits at the bottom of every page.
-  Most local-service traffic is mobile and impatient.
-- **Accessibility**: semantic headings, a skip link, visible focus rings, a
-  keyboard-operable menu and accordions, labelled form fields.
-- **SEO**: per-page titles and descriptions, canonical URLs, generated sitemap
-  and robots.txt, LocalBusiness + Service + FAQ structured data, and a generated
-  social share image.
+- **Palette**: navy `#0c2b4b` for trust, one burnt orange `#c4470c` used
+  *exclusively* for things you can click, warm off-white surfaces. Every orange
+  element on the page is an action.
+- **Type**: Archivo for headings (sturdy, signage-like), Inter for body.
+- **Texture**: the crosshatch on navy panels is the pattern printed inside a
+  confidential envelope.
+- **Radii are small and squarish**, buttons are rectangles. Pill-everything,
+  dark-mode-with-a-neon-accent, floating glass cards and blurred gradient orbs
+  are the current signature of machine-generated sites; none of them appear here.
+- **Motion**: one 0.45s fade, once. Disabled entirely under
+  `prefers-reduced-motion`, and content is visible without JavaScript.
+- **Accessibility**: skip link, visible focus rings, keyboard-operable menu and
+  accordions, labelled fields with unique ids per form instance.
+
+## Sources
+
+- [Home services lead conversion benchmarks](https://clicksgeek.com/lead-generation-for-local-services/)
+- [Multi-step form conversion data](https://www.leadgen-economy.com/blog/multi-step-forms-conversion-optimization/)
+- [Form field count benchmarks](https://www.digitalapplied.com/blog/form-conversion-rate-benchmarks-2026-data-points)
+- [Contractor website conversion essentials](https://gohighpointdigital.com/guide/what-every-contractor-website-needs-to-convert-visitors-into-calls/)
+- [Click-to-call impact on mobile](https://rookdigital.com/how-click-to-call-features-boost-local-conversions-on-mobile/)
+- [Google review statistics](https://wiserreview.com/blog/google-review-statistics/)
+- [Core Web Vitals and conversion](https://www.digitalapplied.com/blog/core-web-vitals-2026-inp-lcp-cls-optimization-guide)
+- [Landing page conversion benchmarks](https://unbounce.com/landing-pages/whats-a-good-conversion-rate/)
+- [Clarity beats cleverness in headlines](https://www.terris.sg/blog/website-copywriting-tips-convert)

@@ -5,10 +5,10 @@ import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 /**
  * Fades content in as it scrolls into view.
  *
- * Deliberately restrained: an 18px rise and a fade, once, and never again.
- * If JavaScript fails or the visitor has "reduce motion" turned on, the
- * content is simply visible from the start (handled in globals.css) — the
- * animation is decoration and is never allowed to hide content.
+ * Deliberately restrained — a 10px rise over 0.45s, once. Anything more
+ * elaborate gets in the way of someone trying to read a price. If JavaScript
+ * fails, or the visitor has "reduce motion" enabled, content is simply
+ * visible from the start (handled in globals.css).
  */
 export function Reveal({
   children,
@@ -47,8 +47,8 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      className={`reveal ${className}`}
-      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
+      className={`fade-up ${className}`}
+      style={{ "--fade-delay": `${delay}ms` } as React.CSSProperties}
     >
       {children}
     </Tag>

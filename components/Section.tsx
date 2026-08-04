@@ -2,33 +2,34 @@ import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
 /**
- * Standard page section. Keeping vertical rhythm in one place is what makes
- * the whole site feel like it was designed rather than assembled.
+ * Page section. Vertical rhythm lives in one place so the whole site keeps a
+ * consistent, slightly tighter pace than a typical marketing template — dense
+ * pages read as substantive, airy ones read as thin.
  */
 export function Section({
   children,
   className = "",
-  tone = "paper",
+  tone = "white",
   size = "md",
   id,
 }: {
   children: ReactNode;
   className?: string;
-  tone?: "paper" | "white" | "ink" | "forest";
+  tone?: "white" | "paper" | "navy" | "navy-deep";
   size?: "sm" | "md" | "lg";
   id?: string;
 }) {
   const tones = {
-    paper: "bg-paper text-ink",
     white: "bg-white text-ink",
-    ink: "on-dark bg-ink text-paper",
-    forest: "on-dark bg-forest text-paper",
+    paper: "bg-paper text-ink border-y border-line",
+    navy: "on-navy bg-navy text-white",
+    "navy-deep": "on-navy bg-navy-deep text-white",
   } as const;
 
   const sizes = {
-    sm: "py-14 md:py-18",
-    md: "py-18 md:py-26",
-    lg: "py-22 md:py-32",
+    sm: "py-12 md:py-16",
+    md: "py-16 md:py-20",
+    lg: "py-20 md:py-28",
   } as const;
 
   return (
@@ -42,43 +43,46 @@ export function Section({
 }
 
 /**
- * Eyebrow → headline → supporting line. Used at the top of nearly every
- * section so headings are always weighted and spaced identically.
+ * Section heading.
+ *
+ * The label is a short coloured rule plus sentence-case text — deliberately
+ * not the tiny uppercase letter-spaced chip floating above an oversized
+ * headline, which is now the most recognisable signature of a generated page.
  */
-export function SectionHeading({
-  eyebrow,
+export function Heading({
+  label,
   title,
   lede,
   align = "left",
   className = "",
   maxWidth = "max-w-2xl",
+  level = 2,
 }: {
-  eyebrow?: string;
+  label?: string;
   title: ReactNode;
   lede?: ReactNode;
   align?: "left" | "center";
   className?: string;
   maxWidth?: string;
+  level?: 2 | 3;
 }) {
+  const Tag = level === 2 ? "h2" : "h3";
   const centered = align === "center";
+
   return (
     <Reveal
       className={`${maxWidth} ${centered ? "mx-auto text-center" : ""} ${className}`}
     >
-      {eyebrow && (
-        <p className="eyebrow">
-          <span
-            className="inline-block h-px w-6 bg-current opacity-50"
-            aria-hidden="true"
-          />
-          {eyebrow}
-        </p>
+      {label && (
+        <p className={`label ${centered ? "justify-center" : ""}`}>{label}</p>
       )}
-      <h2 className="mt-4 text-[clamp(1.875rem,1.1rem+2.6vw,3.125rem)] leading-[1.06]">
+      <Tag
+        className={`${label ? "mt-3" : ""} text-[clamp(1.75rem,1.2rem+1.9vw,2.625rem)]`}
+      >
         {title}
-      </h2>
+      </Tag>
       {lede && (
-        <p className="mt-5 text-[1.0625rem] leading-relaxed opacity-70 md:text-lg">
+        <p className="mt-4 text-[1.0625rem] leading-relaxed opacity-75 md:text-lg">
           {lede}
         </p>
       )}
@@ -86,46 +90,33 @@ export function SectionHeading({
   );
 }
 
-/** Full-bleed page header used on every interior page. */
-export function PageHero({
-  eyebrow,
+/** Interior page header. Compact — the job is orientation, not spectacle. */
+export function PageHead({
+  label,
   title,
   lede,
   children,
 }: {
-  eyebrow: string;
+  label: string;
   title: ReactNode;
   lede?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className="on-dark relative overflow-hidden bg-ink pt-14 pb-18 text-paper md:pt-20 md:pb-24">
-      <div
-        className="shred-strips pointer-events-none absolute inset-0"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-32 -right-24 size-[26rem] rounded-full bg-forest-2/35 blur-3xl"
-        aria-hidden="true"
-      />
-      <div className="container-page relative">
+    <section className="on-navy relative overflow-hidden bg-navy text-white">
+      <div className="envelope absolute inset-0" aria-hidden="true" />
+      <div className="wrap relative py-12 md:py-16">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow">
-            <span
-              className="inline-block h-px w-6 bg-current opacity-60"
-              aria-hidden="true"
-            />
-            {eyebrow}
-          </p>
-          <h1 className="mt-5 text-[clamp(2.25rem,1.2rem+3.6vw,4rem)] leading-[1.02]">
+          <p className="label">{label}</p>
+          <h1 className="mt-3 text-[clamp(2rem,1.3rem+2.6vw,3.25rem)]">
             {title}
           </h1>
           {lede && (
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/70">
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/75">
               {lede}
             </p>
           )}
-          {children && <div className="mt-9">{children}</div>}
+          {children && <div className="mt-7">{children}</div>}
         </Reveal>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { PageHero, Section, SectionHeading } from "@/components/Section";
+import { PageHead, Section, Heading } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
 import { CTABand } from "@/components/CTABand";
@@ -61,34 +61,34 @@ const newCompanyReasons = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About us"
+      <PageHead
+        label="About us"
         title="A local shredding service, built the way we'd want one."
         lede={`${site.name} is an independent, locally run collection and destruction service covering ${site.serviceRegion}. We started it because getting confidential paperwork destroyed properly was harder, slower and vaguer than it had any right to be.`}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href="/quote" className="btn btn-accent btn-lg">
+          <Link href="/quote" className="btn btn-action btn-lg">
             Get a free quote
             <Icon name="arrow-right" className="size-4" />
           </Link>
-          <a href={telHref} className="btn btn-ghost-dark btn-lg">
+          <a href={telHref} className="btn btn-outline-light btn-lg">
             <Icon name="phone" className="size-4" />
             {site.phone}
           </a>
         </div>
-      </PageHero>
+      </PageHead>
 
       {/* Story */}
       <Section tone="white">
-        <div className="container-page">
+        <div className="wrap">
           <div className="grid gap-14 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
             <div>
-              <SectionHeading
-                eyebrow="Why we exist"
+              <Heading
+                label="Why we exist"
                 title="Most people know they should shred it. Then it sits in the garage for six years."
               />
               <Reveal delay={100}>
-                <div className="mt-8 space-y-5 text-[1.0625rem] leading-relaxed text-muted">
+                <div className="mt-8 space-y-5 text-[1.0625rem] leading-relaxed text-slate">
                   <p>
                     Old bank statements, closed accounts, medical letters, tax
                     records you were told to keep for seven years and then
@@ -116,8 +116,8 @@ export default function AboutPage() {
 
             {/* Founder note — replace with your own words and a photo */}
             <Reveal delay={160}>
-              <div className="rounded-lg bg-paper-2 p-8 md:p-9">
-                <Icon name="quote" className="size-7 text-lime-3" />
+              <div className="rounded-lg bg-paper p-8 md:p-9">
+                <Icon name="quote" className="size-7 text-action" />
                 <blockquote className="mt-5 text-[1.0625rem] leading-relaxed text-ink">
                   We&apos;re new, and we&apos;re not going to pretend otherwise.
                   What we can promise is that every job gets the attention of
@@ -126,7 +126,7 @@ export default function AboutPage() {
                   properly.
                 </blockquote>
                 <figcaption className="mt-7 flex items-center gap-3.5 border-t border-line-2 pt-6">
-                  <span className="inline-flex size-11 items-center justify-center rounded-full bg-forest font-display font-bold text-lime">
+                  <span className="inline-flex size-11 items-center justify-center rounded-full bg-navy font-display font-bold text-action-bright">
                     {site.monogram}
                   </span>
                   <span className="text-sm">
@@ -134,8 +134,8 @@ export default function AboutPage() {
                     <span className="block font-semibold text-ink">
                       The team at {site.name}
                     </span>
-                    <span className="block text-muted">
-                      {site.address.city}, est. {site.stats.yearFounded}
+                    <span className="block text-slate">
+                      {site.address.city}{site.credentials.since ? `, est. ${site.credentials.since}` : ""}
                     </span>
                   </span>
                 </figcaption>
@@ -147,9 +147,9 @@ export default function AboutPage() {
 
       {/* Values */}
       <Section tone="paper">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="What we hold to"
+        <div className="wrap">
+          <Heading
+            label="What we hold to"
             title="Four rules we don't bend."
             align="center"
             maxWidth="max-w-xl"
@@ -159,11 +159,11 @@ export default function AboutPage() {
             {values.map((value, i) => (
               <Reveal key={value.title} delay={i * 70}>
                 <div className="card h-full p-8">
-                  <span className="inline-flex size-11 items-center justify-center rounded-md bg-forest text-lime">
+                  <span className="inline-flex size-11 items-center justify-center rounded-md bg-navy text-action-bright">
                     <Icon name={value.icon} className="size-5" />
                   </span>
                   <h3 className="mt-5 text-xl">{value.title}</h3>
-                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-slate">
                     {value.body}
                   </p>
                 </div>
@@ -174,15 +174,15 @@ export default function AboutPage() {
       </Section>
 
       {/* Being new */}
-      <Section tone="ink">
+      <Section tone="navy">
         <div
-          className="shred-strips pointer-events-none absolute inset-0"
+          className="envelope pointer-events-none absolute inset-0"
           aria-hidden="true"
         />
-        <div className="container-page relative">
+        <div className="wrap relative">
           <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <SectionHeading
-              eyebrow="Being new"
+            <Heading
+              label="Being new"
               title="No track record yet. Here's what we offer instead."
               lede="We'd rather be upfront about it than pad this page with stock photos and invented review counts."
             />
@@ -194,7 +194,7 @@ export default function AboutPage() {
                     key={reason.title}
                     className="flex gap-5 border-b border-paper/10 pb-5 last:border-0 last:pb-0"
                   >
-                    <span className="font-display text-2xl font-bold text-lime/50">
+                    <span className="font-display text-2xl font-bold text-action-bright/50">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div>
@@ -213,7 +213,7 @@ export default function AboutPage() {
           {site.certifications.length > 0 && (
             <Reveal delay={200}>
               <div className="mt-16 border-t border-paper/12 pt-10">
-                <h3 className="font-display text-[0.75rem] font-bold tracking-[0.14em] text-lime uppercase">
+                <h3 className="font-display text-[0.75rem] font-bold tracking-[0.14em] text-action-bright uppercase">
                   Accreditations
                 </h3>
                 <ul className="mt-6 flex flex-wrap gap-4">
@@ -237,18 +237,18 @@ export default function AboutPage() {
 
       {/* Sustainability */}
       <Section tone="white">
-        <div className="container-page">
+        <div className="wrap">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <Reveal>
-              <div className="relative overflow-hidden rounded-xl bg-forest p-10 text-paper md:p-14">
+              <div className="relative overflow-hidden rounded-xl bg-navy p-10 text-paper md:p-14">
                 <div
-                  className="shred-strips-light pointer-events-none absolute inset-0 opacity-40"
+                  className="envelope-ink pointer-events-none absolute inset-0 opacity-40"
                   aria-hidden="true"
                 />
-                <span className="relative inline-flex size-12 items-center justify-center rounded-full bg-lime text-ink">
+                <span className="relative inline-flex size-12 items-center justify-center rounded-full bg-action text-ink">
                   <Icon name="leaf" className="size-6" />
                 </span>
-                <p className="relative mt-8 font-display text-[4rem] leading-none font-bold tracking-tight text-lime">
+                <p className="relative mt-8 font-display text-[4rem] leading-none font-bold tracking-tight text-action-bright">
                   {site.promises.recycledPercent}%
                 </p>
                 <p className="relative mt-3 text-lg text-paper/80">
@@ -258,8 +258,8 @@ export default function AboutPage() {
             </Reveal>
 
             <div>
-              <SectionHeading
-                eyebrow="Sustainability"
+              <Heading
+                label="Sustainability"
                 title="Destroyed doesn't have to mean wasted."
                 lede="Shredded paper is a raw material. Ours is baled and sold on to mills that pulp it back into usable stock — so the secure option is also the greener one."
               />
@@ -271,7 +271,7 @@ export default function AboutPage() {
                     "Routes planned to keep mileage — and emissions — down",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3.5">
-                      <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+                      <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-action text-ink">
                         <Icon name="check" className="size-3" strokeWidth={3} />
                       </span>
                       <span className="text-[0.9375rem] leading-relaxed text-ink">

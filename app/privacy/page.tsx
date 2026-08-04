@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero, Section } from "@/components/Section";
+import { PageHead, Section } from "@/components/Section";
 import { site, mailHref } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -22,14 +22,14 @@ export default function PrivacyPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Legal"
+      <PageHead
+        label="Legal"
         title="Privacy policy"
         lede={`How we handle your information — written to be read, not skimmed. Last updated ${updated}.`}
       />
 
       <Section tone="white">
-        <div className="container-prose prose-legal">
+        <div className="wrap-narrow prose-legal">
           <p>
             {site.legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;,
             &ldquo;us&rdquo;) provides document collection and destruction

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero, Section } from "@/components/Section";
+import { PageHead, Section } from "@/components/Section";
 import { site, mailHref } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -20,14 +20,14 @@ export default function TermsPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Legal"
+      <PageHead
+        label="Legal"
         title="Terms of service"
         lede={`The terms we work to. Written plainly, because terms you can't read aren't terms you agreed to. Last updated ${updated}.`}
       />
 
       <Section tone="white">
-        <div className="container-prose prose-legal">
+        <div className="wrap-narrow prose-legal">
           <p>
             These terms apply when you book document collection or destruction
             services from {site.legalName} (&ldquo;{site.name}&rdquo;,

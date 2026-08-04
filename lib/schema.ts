@@ -77,11 +77,24 @@ export function localBusinessSchema() {
     },
     areaServed: site.serviceAreas.map((area) => ({
       "@type": "City",
-      name: area,
+      name: area.town,
     })),
     openingHours: openingHours(),
-    foundingDate: String(site.stats.yearFounded),
+    foundingDate: site.credentials.since
+      ? String(site.credentials.since)
+      : undefined,
     sameAs: Object.values(site.social).filter(Boolean),
+    // Only published once there are genuine reviews to aggregate. Google
+    // penalises invented review markup, and an absent field costs nothing.
+    ...(site.reviews.count && site.reviews.average
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: site.reviews.average,
+            reviewCount: site.reviews.count,
+          },
+        }
+      : {}),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Shredding services",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Archivo } from "next/font/google";
 import "./globals.css";
 
 import { Header } from "@/components/Header";
@@ -14,10 +14,13 @@ const inter = Inter({
   display: "swap",
 });
 
-const display = Space_Grotesk({
-  variable: "--font-display",
+// Archivo: a sturdy, slightly condensed grotesque. Reads like signage on a
+// van rather than a startup landing page — and pairing it with Inter gives the
+// site two clearly distinct voices, which a single-font page never has.
+const display = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -37,7 +40,7 @@ export const metadata: Metadata = {
     "confidential document destruction",
     "hard drive destruction",
     "shredding pickup",
-    `shredding ${site.serviceAreas[0]}`,
+    `shredding ${site.serviceCity}`,
   ],
   authors: [{ name: site.legalName }],
   creator: site.legalName,
@@ -64,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0b1310",
+  themeColor: "#0c2b4b",
   colorScheme: "light",
 };
 

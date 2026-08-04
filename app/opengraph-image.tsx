@@ -20,7 +20,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0b1310",
+          background: "#0c2b4b",
           padding: "72px",
           position: "relative",
         }}
@@ -39,17 +39,17 @@ export default function OpengraphImage() {
         {/* logo row — same mark as components/Logo.tsx */}
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg width="72" height="72" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="9" fill="#c9f24c" />
-            <path d="M10 6.5h9.2L22 9.2v3.3H10z" fill="#0b1310" opacity="0.9" />
+            <rect width="32" height="32" rx="9" fill="#ffffff" />
+            <path d="M10 6.5h9.2L22 9.2v3.3H10z" fill="#0c2b4b" opacity="0.95" />
             <rect
               x="6.5"
               y="13.5"
               width="19"
               height="3.4"
-              rx="1.7"
-              fill="#0b1310"
+              rx="0.8"
+              fill="#c4470c"
             />
-            <g fill="#0b1310" opacity="0.9">
+            <g fill="#0c2b4b" opacity="0.95">
               <rect x="9" y="18.6" width="2.2" height="5.4" rx="1.1" />
               <rect x="13" y="18.6" width="2.2" height="7.6" rx="1.1" />
               <rect x="17" y="18.6" width="2.2" height="4.2" rx="1.1" />
@@ -82,8 +82,8 @@ export default function OpengraphImage() {
               maxWidth: 940,
             }}
           >
-            <span>Your documents, shredded&nbsp;</span>
-            <span style={{ color: "#c9f24c" }}>at your door.</span>
+            <span>Document shredding,&nbsp;</span>
+            <span style={{ color: "#e35a15" }}>picked up.</span>
           </div>
           <div
             style={{
@@ -94,7 +94,7 @@ export default function OpengraphImage() {
               maxWidth: 860,
             }}
           >
-            {`Collected, destroyed and certified — serving ${site.serviceRegion}.`}
+            {`Free pickup across ${site.serviceRegion}. Certificate the same day.`}
           </div>
         </div>
 
@@ -109,10 +109,10 @@ export default function OpengraphImage() {
           }}
         >
           <span>{site.domain}</span>
-          <span style={{ color: "#c9f24c" }}>·</span>
+          <span style={{ color: "#e35a15" }}>·</span>
           <span>{site.phone}</span>
-          <span style={{ color: "#c9f24c" }}>·</span>
-          <span>Certificate of Destruction every job</span>
+          <span style={{ color: "#e35a15" }}>·</span>
+          <span>Licensed &amp; insured</span>
         </div>
       </div>
     ),

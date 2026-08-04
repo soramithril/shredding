@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { PageHero, Section, SectionHeading } from "@/components/Section";
+import { PageHead, Section, Heading } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
 import { FaqList } from "@/components/FaqList";
@@ -24,36 +24,36 @@ export default function FaqPage() {
     <>
       <JsonLd data={faqSchema()} />
 
-      <PageHero
-        eyebrow="FAQ"
+      <PageHead
+        label="FAQ"
         title="Straight answers, no small print."
         lede="If your question isn't here, call us. We'd rather spend two minutes on the phone than have you guess."
       />
 
       <Section tone="white">
-        <div className="container-page">
+        <div className="wrap">
           <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             {/* Sticky help card */}
             <div>
               <Reveal>
                 <div className="lg:sticky lg:top-28">
-                  <SectionHeading
-                    eyebrow="Still stuck?"
+                  <Heading
+                    label="Still stuck?"
                     title="Ask us directly."
                     lede="No call centre, no ticket queue — you get whoever is running the job that day."
                     maxWidth="max-w-sm"
                   />
                   <div className="mt-8 flex flex-col gap-3">
-                    <a href={telHref} className="btn btn-primary">
+                    <a href={telHref} className="btn btn-navy">
                       <Icon name="phone" className="size-4" />
                       {site.phone}
                     </a>
-                    <a href={mailHref} className="btn btn-ghost">
+                    <a href={mailHref} className="btn btn-outline">
                       <Icon name="mail" className="size-4" />
                       Email us
                     </a>
                   </div>
-                  <p className="mt-6 text-sm leading-relaxed text-muted">
+                  <p className="mt-6 text-sm leading-relaxed text-slate">
                     We answer every message within{" "}
                     {site.promises.responseTime} in business hours.
                   </p>
@@ -68,7 +68,7 @@ export default function FaqPage() {
 
       {/* Cross-links */}
       <Section tone="paper" size="sm">
-        <div className="container-page">
+        <div className="wrap">
           <div className="grid gap-5 md:grid-cols-3">
             {[
               {
@@ -91,12 +91,12 @@ export default function FaqPage() {
               },
             ].map((card, i) => (
               <Reveal key={card.href} delay={i * 70}>
-                <Link href={card.href} className="card card-hover group block p-7">
-                  <span className="inline-flex size-10 items-center justify-center rounded-md bg-paper-2 text-forest transition-colors group-hover:bg-lime group-hover:text-ink">
+                <Link href={card.href} className="card card-raise group block p-7">
+                  <span className="inline-flex size-10 items-center justify-center rounded-md bg-paper text-navy transition-colors group-hover:bg-action group-hover:text-ink">
                     <Icon name={card.icon} className="size-5" />
                   </span>
                   <h3 className="mt-5 text-lg">{card.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate">
                     {card.body}
                   </p>
                 </Link>

@@ -3,114 +3,178 @@
  *  SITE CONFIGURATION — EDIT THIS FILE, NOT THE PAGES.
  * ============================================================================
  *
- *  Everything that is specific to the business lives here: the name, phone
- *  number, prices, service areas, opening hours, and so on. Every page pulls
- *  from this file, so changing a value here updates it everywhere on the site
- *  (including the browser tab, the footer, the sitemap and the SEO metadata).
+ *  Everything specific to the business lives here: name, phone number, prices,
+ *  service areas, reviews, credentials. Every page reads from this file, so a
+ *  change here updates the whole site — browser tab, footer, legal pages,
+ *  sitemap, Google structured data and the social share image included.
  *
  *  ► RENAMING THE COMPANY?
- *    Change `name` and `domain` below and the entire site rebrands itself —
- *    logo, page titles, email templates, legal pages, all of it.
+ *    Change `name`, `domain` and `url` and the entire site rebrands itself.
  *
- *  ► Anything marked  // TODO  is a placeholder that must be replaced with
- *    real information before you go live.
+ *  ► Anything marked  // TODO  is a placeholder. Replace it before going live.
  * ============================================================================
  */
 
 export const site = {
   // ── Identity ──────────────────────────────────────────────────────────────
-  /** Trading name, shown everywhere. Change this to rebrand the whole site. */
   name: "Shredy Ready",
-  /** Registered legal entity, used on the legal pages only. */
-  legalName: "Shredy Ready LLC", // TODO: confirm your registered entity name
-  /** Used in the logo mark. Keep it to 1–2 characters. */
+  legalName: "Shredy Ready LLC", // TODO: your registered entity
   monogram: "S",
-  /** One line that says exactly what you do. Used in the footer + metadata. */
   tagline: "Secure document shredding, picked up from your door.",
   description:
-    "We collect your documents, shred them securely, and send you a Certificate of Destruction. Simple, on-site paper shredding for homes and businesses — no drop-offs, no contracts required.",
+    "Local document shredding with free pickup. We collect your paperwork, shred it securely, and email you a Certificate of Destruction the same day. Free quotes, fixed prices, no contracts.",
 
   // ── Where the site lives ──────────────────────────────────────────────────
-  domain: "shredyready.com", // TODO: your real domain
-  url: "https://shredyready.com", // TODO: no trailing slash
+  domain: "shredyready.com", // TODO
+  url: "https://shredyready.com", // TODO — no trailing slash
 
   // ── Contact ───────────────────────────────────────────────────────────────
-  /** Displayed on the page. */
-  phone: "(555) 555-0123", // TODO: your real phone number
-  /** Same number in E.164 format — used for click-to-call links. */
-  phoneHref: "+15555550123", // TODO
+  /**
+   * The single most important thing on this website.
+   * Phone leads convert at roughly 46% versus 7.8% for web leads overall, and
+   * 37% of them close on the first call — which is why the number appears in
+   * the top bar, the header, the hero, every section break and the mobile bar.
+   */
+  phone: "(555) 555-0123", // TODO
+  phoneHref: "+15555550123", // TODO — E.164, used for click-to-call
   email: "hello@shredyready.com", // TODO
-  /** Optional: a separate address customers can mail things to. */
+
   address: {
     street: "123 Example Street", // TODO
-    city: "Your City", // TODO
-    region: "ST", // TODO — state / province
-    postalCode: "00000", // TODO
+    city: "Springfield", // TODO
+    region: "IL", // TODO — state / province
+    postalCode: "62701", // TODO
     country: "US",
   },
 
-  /** Shown on the contact page and used for the LocalBusiness schema. */
   hours: [
-    { days: "Monday – Friday", time: "8:00am – 6:00pm" },
-    { days: "Saturday", time: "9:00am – 2:00pm" },
+    { days: "Monday – Friday", time: "7:00am – 6:00pm" },
+    { days: "Saturday", time: "8:00am – 2:00pm" },
     { days: "Sunday", time: "Closed" },
   ] as const,
 
   // ── Coverage ──────────────────────────────────────────────────────────────
-  /** The headline version, e.g. "the Greater Springfield area". */
-  serviceRegion: "the Greater Springfield area", // TODO
-  /** Individual towns/suburbs. Great for local search — list every one. */
-  serviceAreas: [
-    // TODO: replace with the towns you actually cover
-    "Springfield",
-    "Shelbyville",
-    "Ogdenville",
-    "North Haverbrook",
-    "Capital City",
-    "Cypress Creek",
-    "Little Pwagmattasquarmsettport",
-    "West Springfield",
-  ],
-  /** How far out you'll travel, in plain language. */
+  /** Used in headlines. Local specificity is the strongest local-SEO signal. */
+  serviceRegion: "Springfield & Central Illinois", // TODO
+  /** Short version for use mid-sentence. */
+  serviceCity: "Springfield", // TODO
   serviceRadius: "40 miles", // TODO
 
-  // ── Proof & credentials ───────────────────────────────────────────────────
   /**
-   * IMPORTANT: leave these arrays EMPTY until the claims are genuinely true.
-   * The site hides each section automatically when its array is empty, so an
-   * empty list is always safer — and more credible — than an invented one.
+   * Every town you cover. Used by the ZIP checker, the service-area page and
+   * the structured data. More entries = more local searches you can appear in.
+   */
+  serviceAreas: [
+    // TODO: replace with the towns and ZIPs you actually cover
+    { town: "Springfield", zips: ["62701", "62702", "62703", "62704"] },
+    { town: "Chatham", zips: ["62629"] },
+    { town: "Sherman", zips: ["62684"] },
+    { town: "Rochester", zips: ["62563"] },
+    { town: "Petersburg", zips: ["62675"] },
+    { town: "Jacksonville", zips: ["62650"] },
+    { town: "Taylorville", zips: ["62568"] },
+    { town: "Lincoln", zips: ["62656"] },
+    { town: "Decatur", zips: ["62521", "62522", "62526"] },
+    { town: "Bloomington", zips: ["61701", "61704"] },
+  ],
+
+  // ── Credentials shown above the fold ──────────────────────────────────────
+  /**
+   * Trust badges placed next to a call-to-action lift conversion by about 13%.
+   * Leave a field empty and its badge disappears — an empty badge is always
+   * safer, and more credible, than an invented one.
+   */
+  credentials: {
+    licensed: true,
+    licenseNumber: "", // TODO e.g. "IL-SHR-0042" — shown when set
+    insured: true,
+    insuranceAmount: "$2M", // TODO — general liability cover
+    bonded: false,
+    backgroundChecked: true,
+    /** Shown as "Locally owned since 2026". Set to null to hide. */
+    since: 2026 as number | null,
+    bbbRating: "", // TODO e.g. "A+" — shown when set
+  },
+
+  /**
+   * Formal accreditations. LEAVE EMPTY until genuinely held — NAID AAA and
+   * similar are audited certifications and claiming one you don't hold is
+   * both illegal and easily checked.
    */
   certifications: [] as { label: string; detail: string }[],
-  // e.g. { label: "NAID AAA Certified", detail: "Certificate #12345" }
 
-  /** Real customer reviews only. The section is hidden while this is empty. */
-  testimonials: [] as {
-    quote: string;
-    author: string;
-    role?: string;
-    location?: string;
-  }[],
+  // ── Reviews ───────────────────────────────────────────────────────────────
+  /**
+   * Real reviews only. The whole reviews section, the star rating in the hero
+   * and the aggregate rating in Google's structured data all stay hidden while
+   * `count` is 0 — so an empty list simply removes them rather than breaking
+   * anything. Fill this in as soon as you have your first few.
+   */
+  reviews: {
+    average: 0 as number, // e.g. 4.9
+    count: 0 as number, // e.g. 37
+    /** Link to your Google Business Profile reviews. */
+    url: "", // TODO
+    items: [] as {
+      quote: string;
+      author: string;
+      location?: string;
+      rating?: number;
+      date?: string;
+    }[],
+  },
 
-  /** Set to a real number once you can back it up, or leave null to hide. */
-  stats: {
-    poundsShredded: null as number | null,
-    jobsCompleted: null as number | null,
-    yearFounded: 2026, // TODO
+  // ── Photos ────────────────────────────────────────────────────────────────
+  /**
+   * THE SINGLE BIGGEST IMPROVEMENT YOU CAN MAKE TO THIS SITE.
+   *
+   * Around 68% of local-service sites use stock photography, and it is the
+   * fastest way to look like everyone else. Six photos taken on a phone — you,
+   * your van, a crew member at a doorstep, boxes going in, the shredder
+   * running, a bale of shredded paper — will outperform any design change.
+   *
+   * Drop files into /public/photos/ and list them here. Every slot below is
+   * optional: leave it empty and that section quietly rearranges itself so
+   * nothing ever looks broken or half-finished.
+   *
+   * See /public/photos/README.txt for the exact shot list.
+   */
+  photos: {
+    hero: "", // e.g. "/photos/van-at-door.jpg" — van or crew at a customer's door
+    crew: "", // you and your team, in uniform, in front of the van
+    collection: "", // boxes being carried out / loaded
+    shredding: "", // the shredder running, or paper going in
+    bales: "", // baled shredded paper ready for recycling
+    certificate: "", // a real Certificate of Destruction
   },
 
   // ── Pricing ───────────────────────────────────────────────────────────────
-  /**
-   * All prices are placeholders. Set `showPrices` to false if you'd rather
-   * quote every job individually — the pricing page adapts automatically.
-   */
   showPrices: true,
   currency: "$",
+
+  /**
+   * Powers the instant quote estimator. The best-converting shredding sites
+   * all give a price in about 30 seconds without asking for personal details
+   * first — the estimate is what earns the contact details on the next step.
+   */
+  estimator: {
+    enabled: true,
+    /** Minimum charge — covers the visit plus the first `includedBoxes`. */
+    minimum: 89, // TODO
+    includedBoxes: 5, // TODO
+    perExtraBox: 12, // TODO
+    /** Business jobs are quoted from the same maths but with a higher floor. */
+    businessMinimum: 129, // TODO
+    /** Padding applied to the top of every estimate range, as a fraction. */
+    rangePadding: 0.15,
+  },
+
   pricing: {
     residential: {
       from: 89, // TODO
       unit: "per pickup",
       includes: "up to 5 standard boxes or bags",
-      extra: 12, // TODO — price per additional box
+      extra: 12, // TODO
     },
     business: {
       from: 129, // TODO
@@ -131,51 +195,70 @@ export const site = {
       extra: null,
     },
   },
-  /** Free pickup above this order value. Set to null to hide the offer. */
-  freePickupOver: null as number | null,
 
-  // ── Quote form ────────────────────────────────────────────────────────────
+  // ── Promises used throughout the copy ─────────────────────────────────────
   /**
-   * Paste a form endpoint here and the quote form will submit straight to your
-   * inbox — no server or database needed. Both of these are free:
-   *
-   *   • https://web3forms.com   → paste your Access Key below
-   *   • https://formspree.io    → paste your full form URL below
-   *
-   * Leave it empty and the form still works: it opens the customer's email
-   * app with every answer pre-filled, addressed to you.
+   * Response time is a genuine conversion lever, not marketing fluff: lead
+   * conversion drops by around 80% once five minutes have passed. Whatever you
+   * put here, make sure you can actually do it.
    */
-  form: {
-    /** "web3forms" | "formspree" | "" */
-    provider: "" as "web3forms" | "formspree" | "",
-    /** Web3Forms access key, or the full Formspree endpoint URL. */
-    key: "", // TODO
-  },
-
-  // ── Social (leave a value empty to hide that icon) ─────────────────────────
-  social: {
-    facebook: "", // TODO e.g. "https://facebook.com/shredyready"
-    instagram: "",
-    linkedin: "",
-    google: "", // Google Business Profile link
-  },
-
-  // ── Operational promises used throughout the copy ──────────────────────────
   promises: {
     responseTime: "1 business hour",
     bookingLeadTime: "next-day pickup in most cases",
-    shredStandard: 'cross-cut to 5/16" particles', // TODO: match your shredder
+    shredStandard: 'cross-cut to 5/16" particles', // TODO — match your shredder
     recycledPercent: 100,
+    /** Shown as a guarantee badge. Set to "" to hide it. */
+    guarantee: "On time, or we take $25 off the job.", // TODO — only if you mean it
+  },
+
+  // ── Quote form delivery ───────────────────────────────────────────────────
+  /**
+   * Paste a form endpoint here and quote requests go straight to your inbox —
+   * no server needed. Both of these are free:
+   *
+   *   • https://web3forms.com   → paste your Access Key
+   *   • https://formspree.io    → paste your full form URL
+   *
+   * Leave it empty and the form still works: it opens the visitor's email app
+   * with every answer filled in, addressed to you.
+   */
+  form: {
+    provider: "" as "web3forms" | "formspree" | "",
+    key: "", // TODO
+  },
+
+  // ── Social (empty values are hidden) ──────────────────────────────────────
+  social: {
+    google: "", // TODO — your Google Business Profile
+    facebook: "",
+    instagram: "",
+    linkedin: "",
   },
 } as const;
 
 export type Site = typeof site;
 
-/** "(555) 555-0123" → "tel:+15555550123" */
 export const telHref = `tel:${site.phoneHref}`;
 export const mailHref = `mailto:${site.email}`;
 
-/** Formats a number as a price using the configured currency. */
 export function price(value: number): string {
   return `${site.currency}${value}`;
+}
+
+/** Flat list of every town name, for copy and structured data. */
+export const areaTowns = site.serviceAreas.map((a) => a.town);
+
+/** "Licensed and insured since 2026" style line, built from what's set. */
+export function credentialLine(): string {
+  const c = site.credentials;
+  const parts: string[] = [];
+  if (c.licensed) parts.push("Licensed");
+  if (c.insured) parts.push("insured");
+  if (c.bonded) parts.push("bonded");
+  const head = parts.length
+    ? parts.join(" & ").replace(/^(\w)/, (m) => m.toUpperCase())
+    : "";
+  if (head && c.since) return `${head} · Locally owned since ${c.since}`;
+  if (head) return head;
+  return c.since ? `Locally owned since ${c.since}` : "";
 }
