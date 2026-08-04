@@ -1,4 +1,4 @@
-/* OneCard — interactions */
+/* Shredy Ready — interactions */
 (() => {
   'use strict';
 
@@ -49,11 +49,11 @@
     reveals.forEach((el) => io.observe(el));
   }
 
-  /* ── card: cursor-tracked 3D tilt ───────────────────── */
+  /* ── certificate: cursor-tracked 3D tilt ────────────── */
   const stage = $('#stage');
-  const card  = $('#hero-card');
+  const cert  = $('#cert');
 
-  if (stage && card && !reduced && window.matchMedia('(hover: hover)').matches) {
+  if (stage && cert && !reduced && window.matchMedia('(hover: hover)').matches) {
     let raf = null;
 
     const tilt = (e) => {
@@ -62,65 +62,88 @@
         const r = stage.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width  - 0.5;   // -0.5 … 0.5
         const py = (e.clientY - r.top)  / r.height - 0.5;
-        card.style.setProperty('--ry', `${(px * 30 - 8).toFixed(2)}deg`);
-        card.style.setProperty('--rx', `${(-py * 22 + 4).toFixed(2)}deg`);
+        cert.style.setProperty('--ry', `${(px * 26 - 6).toFixed(2)}deg`);
+        cert.style.setProperty('--rx', `${(-py * 18 + 3).toFixed(2)}deg`);
         raf = null;
       });
     };
 
-    stage.addEventListener('pointerenter', () => card.classList.add('is-tracking'));
+    stage.addEventListener('pointerenter', () => cert.classList.add('is-tracking'));
     stage.addEventListener('pointermove', tilt);
     stage.addEventListener('pointerleave', () => {
-      card.classList.remove('is-tracking');
-      card.style.removeProperty('--rx');
-      card.style.removeProperty('--ry');
+      cert.classList.remove('is-tracking');
+      cert.style.removeProperty('--rx');
+      cert.style.removeProperty('--ry');
     });
   }
 
-  /* ── card finishes ──────────────────────────────────── */
-  const FINISHES = {
-    obsidian: {
-      bg:   'linear-gradient(140deg, #33333a 0%, #17171b 38%, #0a0a0d 100%)',
-      fg:   '#f0eee9',
-      edge: 'rgba(255,255,255,.12)',
-    },
-    champagne: {
-      bg:   'linear-gradient(140deg, #f3e2be 0%, #d8b982 34%, #a9834c 72%, #8a6738 100%)',
-      fg:   '#2a1f10',
-      edge: 'rgba(255,255,255,.4)',
-    },
-    steel: {
-      bg:   'linear-gradient(140deg, #eef2f6 0%, #b9c2cd 36%, #7d8794 74%, #59616c 100%)',
-      fg:   '#1b2027',
-      edge: 'rgba(255,255,255,.45)',
-    },
+  /* ── quote estimator ────────────────────────────────── */
+  /* Rates mirror config/site.ts on the main site — keep the two in step. */
+  const RATES = {
+    residential: { minimum: 89,  included: 5,  perExtra: 12, label: 'boxes or bags' },
+    business:    { minimum: 129, included: 10, perExtra: 10, label: 'boxes' },
+  };
+  const RANGE_PADDING = 0.15;
+
+  const slider   = $('#boxes');
+  const boxesOut = $('#boxes-out');
+  const priceOut = $('#est-price');
+  const noteOut  = $('#est-note');
+  let kind = 'residential';
+
+  const money = (n) => '$' + Math.round(n).toLocaleString('en-CA');
+
+  const renderEstimate = () => {
+    if (!slider) return;
+    const boxes = Number(slider.value);
+    const rate  = RATES[kind];
+
+    const extra = Math.max(0, boxes - rate.included);
+    const base  = rate.minimum + extra * rate.perExtra;
+    const high  = base * (1 + RANGE_PADDING);
+
+    boxesOut.textContent = boxes === 1
+      ? '1 box or bag'
+      : `${boxes}${boxes === 40 ? '+' : ''} ${rate.label}`;
+
+    // Below the included allowance the minimum is the price, so quote it flat
+    // rather than padding a number we've already committed to.
+    priceOut.textContent = extra === 0 ? money(base) : `${money(base)} – ${money(high)}`;
+
+    noteOut.textContent = extra === 0
+      ? `Covers the visit plus up to ${rate.included} ${rate.label}.`
+      : `${rate.included} ${rate.label} included, then $${rate.perExtra} each for ${extra} more.`;
+
+    // paint the filled portion of the track
+    const pct = ((boxes - slider.min) / (slider.max - slider.min)) * 100;
+    slider.style.setProperty('--fill', `${pct}%`);
   };
 
-  const face = card && $('.card__face', card);
+  if (slider) {
+    slider.addEventListener('input', renderEstimate);
 
-  $$('.swatch').forEach((swatch) => {
-    swatch.addEventListener('click', () => {
-      const key = swatch.dataset.variant;
-      const finish = FINISHES[key];
-      if (!finish || !face) return;
-
-      face.style.setProperty('--card-bg', finish.bg);
-      face.style.setProperty('--card-fg', finish.fg);
-      face.style.setProperty('--card-edge', finish.edge);
-      card.dataset.variant = key;
-
-      $$('.swatch').forEach((s) => {
-        const on = s === swatch;
-        s.classList.toggle('is-active', on);
-        s.setAttribute('aria-checked', String(on));
+    $$('.seg__btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        kind = btn.dataset.kind;
+        $$('.seg__btn').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-checked', String(on));
+        });
+        renderEstimate();
       });
     });
-  });
+
+    renderEstimate();
+  }
 
   /* ── animated counters ──────────────────────────────── */
   const counters = $$('[data-count]');
 
   const runCounter = (el) => {
+    // Some figures read better as a word than a number ("None" contracts).
+    if (el.dataset.plain) { el.textContent = el.dataset.plain; return; }
+
     const target   = parseFloat(el.dataset.count);
     const prefix   = el.dataset.prefix || '';
     const suffix   = el.dataset.suffix || '';
@@ -180,34 +203,44 @@
     });
   });
 
-  /* ── signup ─────────────────────────────────────────── */
-  const form  = $('#signup');
-  const input = $('#email');
-  const msg   = $('#signup-msg');
+  /* ── postal code checker ────────────────────────────── */
+  /* Prefixes are forward sortation areas, matched as prefixes so "L4M"
+     covers every code inside it. Mirrors serviceAreas in config/site.ts. */
+  const AREAS = [
+    { town: 'Barrie',   prefixes: ['L4M', 'L4N'] },
+    { town: 'Orillia',  prefixes: ['L3V'] },
+    { town: 'Innisfil', prefixes: ['L9S'] },
+  ];
 
-  if (form) {
-    form.addEventListener('submit', (e) => {
+  const checker  = $('#checker');
+  const pcInput  = $('#pc');
+  const pcMsg    = $('#checker-msg');
+
+  if (checker) {
+    checker.addEventListener('submit', (e) => {
       e.preventDefault();
-      const value = input.value.trim();
-      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      const raw = pcInput.value.replace(/\s+/g, '').toUpperCase();
 
-      form.classList.toggle('is-bad', !ok);
-      msg.classList.toggle('is-bad', !ok);
-
-      if (!ok) {
-        msg.textContent = 'That email address doesn’t look right — give it another go.';
-        input.focus();
+      if (!/^[A-Z]\d[A-Z]/.test(raw)) {
+        checker.classList.add('is-bad');
+        pcMsg.classList.add('is-bad');
+        pcMsg.textContent = 'That doesn’t look like a postal code — try the first three characters, like L4M.';
         return;
       }
 
-      msg.textContent = 'Thanks — we’ll email your provisional limit within a minute.';
-      form.reset();
+      const hit = AREAS.find((a) => a.prefixes.some((p) => raw.startsWith(p)));
+
+      checker.classList.remove('is-bad');
+      pcMsg.classList.remove('is-bad');
+      pcMsg.textContent = hit
+        ? `Yes — we collect in ${hit.town}. Call and we’ll book you in.`
+        : 'Not on our regular routes, but we travel up to 50 km — call and we’ll tell you honestly.';
     });
 
-    input.addEventListener('input', () => {
-      form.classList.remove('is-bad');
-      msg.classList.remove('is-bad');
-      msg.textContent = '';
+    pcInput.addEventListener('input', () => {
+      checker.classList.remove('is-bad');
+      pcMsg.classList.remove('is-bad');
+      pcMsg.textContent = '';
     });
   }
 })();
