@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
-# Before the first run, switch the source over in the repository settings:
-#   Settings → Pages → Build and deployment → Source: GitHub Actions
-# Without that, this workflow builds fine but has nowhere to publish to.
+# `enablement: true` below turns Pages on via the API on the first run, so no
+# manual repository setting is needed. If your org blocks that, switch it on by
+# hand instead: Settings → Pages → Build and deployment → Source: GitHub Actions
 
 on:
   push:
@@ -28,11 +28,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Work out where the site will live
         id: pages
         uses: actions/configure-pages@v5
+        with:
+          # Creates the Pages site on the first run rather than failing with
+          # "Get Pages site failed", which is what happens when Pages has
+          # never been switched on for the repository.
+          enablement: true
 
       - uses: actions/setup-node@v4
         with:

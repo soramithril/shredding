@@ -121,13 +121,14 @@ npm run lint
 
 ### GitHub Pages (already wired up)
 
-`.github/workflows/deploy.yml` builds the site and publishes it on every push.
-One manual step is needed first, because the GitHub API cannot turn Pages on
-for you:
+`.github/workflows/deploy.yml` builds the site and publishes it on every push,
+and turns Pages on itself the first time it runs (`enablement: true`). There is
+nothing to click — push, wait a couple of minutes, and the site is live at
+`https://<your-username>.github.io/shredding/`.
 
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-2. Push (or **Actions → Deploy to GitHub Pages → Run workflow**).
-3. The site appears at `https://<your-username>.github.io/shredding/`.
+If your account or organisation blocks that API, switch it on by hand instead:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**, then
+re-run the workflow.
 
 The workflow picks the URL up from `actions/configure-pages`, so the base path
 and every canonical URL stay correct even if you rename the repo. Nothing in
